@@ -4,12 +4,12 @@ date: 2026-11-20
 section: projects
 tags: [ai, python, llm, rag, agents, building]
 visibility: public
+status: Early Dev
+repo_url: https://github.com/mehulp/job-copilot
 summary: A personal project to make job searching a little easier while learning how AI agents work.
 ---
 
 *A personal project to make job searching a little easier while learning how AI agents work.*
-
-**Status:** Early development
 
 ## How It Started
 

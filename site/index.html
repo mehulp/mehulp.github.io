@@ -352,6 +352,155 @@
     #help .done { height: 44px; }
     #panel .top .btn { min-width: 44px; }
   }
+
+
+
+
+  /* Subtle fibrous paper texture for Paper theme on the editorial background only */
+  body.homeview[data-style="paper"] {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse at 20% 15%, rgba(255, 253, 248, 0.55) 0%, transparent 60%),
+      radial-gradient(ellipse at 85% 80%, rgba(214, 206, 188, 0.32) 0%, transparent 65%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='paperGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch' result='noise'/%3E%3CfeDiffuseLighting in='noise' lighting-color='%23fffdf8' surfaceScale='1.15' result='light'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23paperGrain)' opacity='0.14'/%3E%3C/svg%3E");
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-size: cover, cover, 260px 260px;
+    background-attachment: fixed;
+  }
+
+  
+  .v2-links a:focus-visible, .v2-links button:focus-visible,
+  .v2-link-btn:focus-visible,
+  .v2-proj-actions a:focus-visible, .v2-proj-actions button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* ---------- V2 Editorial Home View (default front door; toggle to 3D Map anytime) ---------- */
+  html:has(body.homeview), body.homeview { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; }
+  body.homeview #graph, body.homeview #overlay, body.homeview #peek, body.homeview #legend, body.homeview #navbtns, body.homeview #latest, body.homeview #list, body.homeview #side { display: none !important; }
+  body.homeview header#top { position: sticky; top: 0; left: 0; right: 0; width: 100%; background: color-mix(in srgb, var(--panel) 94%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding: 12px 28px; align-items: center; pointer-events: auto; z-index: 9; }
+  body.homeview header#top .id { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; pointer-events: auto; }
+  body.homeview header#top .brand { font-size: 20px; }
+  body.homeview header#top .brand small { display: none !important; }
+  body.homeview header#top .lede, body.homeview header#top .stats, body.homeview header#top .seg[aria-label="View"], body.homeview #optBtn, body.homeview #helpBtn { display: none !important; }
+  .v2-style-toggle { display: none; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); height: 34px; }
+  body.homeview .v2-style-toggle { display: inline-flex; }
+  .v2-style-toggle button { border: 0; background: transparent; color: var(--text-2); padding: 0 12px; font: 500 13px/1 var(--ui); cursor: pointer; }
+  .v2-style-toggle button + button { border-left: 1px solid var(--line); }
+  .v2-style-toggle button.on { background: var(--panel-2); color: var(--accent-text); font-weight: 600; }
+  #v2Home { display: none; max-width: 1200px; margin: 0 auto; padding: 28px 28px 64px; }
+  body.homeview #v2Home { display: block; }
+  body.homeview.reading header#top { right: 0 !important; }
+  body.homeview.reading header#top .controls { display: flex !important; }
+  #v2Backdrop { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, .28); z-index: 9; }
+  body.homeview.reading #v2Backdrop { display: block; }
+  .v2-grid { display: grid; grid-template-columns: minmax(290px, 350px) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .v2-sidebar { position: sticky; top: 76px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+  .v2-sidebar h1 { margin: 0 0 6px; font-family: var(--head); font-size: 28px; line-height: 1.15; font-weight: 600; }
+  .v2-role { color: var(--quiet); font-size: 13.5px; margin-bottom: 14px; }
+  .v2-bio { margin: 0 0 14px; font-family: var(--read); font-size: 15px; line-height: 1.55; color: var(--ink); }
+  .v2-domains { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; line-height: 1.45; color: var(--text-2); margin-bottom: 18px; }
+  .v2-domains strong { color: var(--accent-text); font-weight: 600; }
+  .v2-sec-label { margin: 0 0 10px; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--quiet); font-weight: 600; }
+  .v2-timeline { list-style: none; margin: 0 0 18px; padding: 0 0 0 14px; border-left: 1.5px solid var(--line); }
+  .v2-timeline li { position: relative; margin-bottom: 11px; }
+  .v2-timeline li:last-child { margin-bottom: 0; }
+  .v2-timeline li::before { content: ''; position: absolute; left: -19px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--panel); border: 2px solid var(--accent); }
+  .v2-timeline li.now::before { background: var(--accent); }
+  .v2-tl-step { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+  .v2-tl-detail { font-size: 12px; color: var(--text-2); margin-top: 1px; }
+  .v2-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; padding-top: 12px; border-top: 1px solid var(--line); margin-bottom: 16px; }
+  .v2-links a, .v2-links button { all: unset; cursor: pointer; color: var(--accent-text); font-weight: 500; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent-text) 35%, transparent); text-underline-offset: 3px; }
+  .v2-links a:hover, .v2-links button:hover { text-decoration-color: var(--accent-text); }
+  .v2-quote { padding-top: 14px; border-top: 1px solid var(--line); }
+  .v2-quote blockquote { margin: 0; font-family: var(--read); font-style: italic; font-size: 14px; line-height: 1.55; color: var(--text-2); }
+  .v2-quote cite { display: block; margin-top: 6px; font-style: normal; font-family: var(--ui); font-size: 12px; color: var(--quiet); }
+  .v2-main { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+  .v2-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); }
+  .v2-head-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .v2-head-row h2 { margin: 0; font-family: var(--head); font-size: 20px; font-weight: 600; }
+  .v2-link-btn { all: unset; cursor: pointer; font-size: 13px; font-weight: 500; color: var(--accent-text); white-space: nowrap; }
+  .v2-link-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .v2-proj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .v2-proj { border: 1px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .v2-proj-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .v2-proj h3 { margin: 0; font-size: 15.5px; font-weight: 600; color: var(--ink); }
+  .v2-badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--chip); color: var(--accent-text); white-space: nowrap; font-weight: 500; }
+  .v2-proj p { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--text-2); }
+  .v2-proj-actions { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12.5px; font-weight: 500; }
+  .v2-proj-actions a, .v2-proj-actions button { all: unset; cursor: pointer; color: var(--accent-text); }
+  .v2-proj-actions a:hover, .v2-proj-actions button:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .v2-tag-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -4px 0 12px; padding-top: 8px; border-top: 1px dashed var(--line); }
+  .v2-tag-filters[hidden] { display: none; }
+  .v2-tag-label { font-size: 11.5px; color: var(--quiet); margin-right: 2px; }
+  .v2-tag-pill { border: 1px solid var(--line); background: transparent; color: var(--text-2); border-radius: 999px; padding: 3px 10px; font: 500 11.5px/1.3 var(--ui); cursor: pointer; }
+  .v2-tag-pill:hover { border-color: var(--accent); color: var(--ink); }
+  .v2-tag-pill.on { background: var(--chip); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+  .v2-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .v2-filter { border: 1px solid var(--line); background: var(--panel-2); color: var(--text-2); border-radius: 999px; padding: 4px 11px; font: 500 12px/1.3 var(--ui); cursor: pointer; }
+  .v2-filter.on { background: var(--chip); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+  .v2-feed-list { display: flex; flex-direction: column; }
+  .v2-feed-item { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); cursor: pointer; }
+  .v2-feed-item:first-child { border-top: 0; padding-top: 4px; }
+  .v2-feed-main { min-width: 0; }
+  .v2-feed-title { font-size: 14.5px; font-weight: 500; color: var(--ink); }
+  .v2-feed-item:hover .v2-feed-title { color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; }
+  .v2-feed-sub { font-size: 12.5px; color: var(--text-2); margin-top: 2px; }
+  .v2-feed-meta { font-size: 12px; color: var(--quiet); white-space: nowrap; }
+  .v2-read-item { padding: 11px 0; border-top: 1px solid var(--line); }
+  .v2-read-item:first-child { border-top: 0; padding-top: 4px; }
+  .v2-read-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .v2-read-link { font-size: 14px; font-weight: 500; color: var(--accent-text); text-decoration: none; }
+  .v2-read-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .v2-read-src { font-size: 12.5px; color: var(--quiet); }
+  .v2-read-comment { margin-top: 5px; font-size: 13px; color: var(--text-2); font-style: italic; }
+  @media (max-width: 960px) {
+    .v2-grid { grid-template-columns: 1fr; }
+    .v2-sidebar { position: static; }
+  }
+  @media (max-width: 640px) {
+    body.homeview header#top { padding: 10px 14px; }
+    #v2Home { padding: 18px 14px 48px; }
+    .v2-proj-grid { grid-template-columns: 1fr; }
+
+    .v2-proj-actions { gap: 16px; }
+    .v2-proj-actions a, .v2-proj-actions button { padding: 8px 2px; display: inline-flex; align-items: center; min-height: 36px; }
+    .v2-links { gap: 18px; }
+    .v2-links a, .v2-links button { padding: 6px 2px; display: inline-flex; align-items: center; min-height: 36px; }
+    .v2-filter { padding: 7px 13px; }
+  }
+
+
+  /* ---------- Travel posts: a misty-hills-and-tree scene (pure CSS + inline SVG, no files) ---------- */
+  :root {
+    --travel-wash: color-mix(in srgb, var(--panel) 80%, transparent);   /* the panel colour laid over the scene: raise it (up to 92%) to soften the scene */
+    --travel-scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400' preserveAspectRatio='xMaxYMax slice'%3E %3Cdefs%3E %3ClinearGradient id='a' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23c6d3c7' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%23c6d3c7' stop-opacity='0.55'/%3E%3Cstop offset='1' stop-color='%23c6d3c7' stop-opacity='0.85'/%3E%3C/linearGradient%3E %3ClinearGradient id='b' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23adc0aa' stop-opacity='0'/%3E%3Cstop offset='.45' stop-color='%23adc0aa' stop-opacity='0.6'/%3E%3Cstop offset='1' stop-color='%23adc0aa' stop-opacity='0.9'/%3E%3C/linearGradient%3E %3ClinearGradient id='c' x1='0' x2='1'%3E%3Cstop offset='.15' stop-color='%238da887' stop-opacity='0'/%3E%3Cstop offset='.6' stop-color='%238da887' stop-opacity='0.7'/%3E%3Cstop offset='1' stop-color='%238da887' stop-opacity='0.95'/%3E%3C/linearGradient%3E %3ClinearGradient id='m' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f7f3ea' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%23f7f3ea' stop-opacity='0.55'/%3E%3Cstop offset='1' stop-color='%23f7f3ea' stop-opacity='0'/%3E%3C/linearGradient%3E %3C/defs%3E %3Cpath fill='url(%23a)' d='M0 290L90 262C130 250 160 236 205 222C235 212 262 214 290 224C330 238 360 225 400 205C440 188 470 196 510 204C550 212 600 196 640 180V400H0Z'/%3E %3Crect y='236' width='640' height='70' fill='url(%23m)'/%3E %3Cpath fill='url(%23b)' d='M0 330C60 318 120 300 180 292C240 284 290 300 340 290C400 278 440 250 500 248C560 246 600 232 640 222V400H0Z'/%3E %3Crect y='282' width='640' height='60' fill='url(%23m)'/%3E %3Cpath fill='url(%23c)' d='M120 400C170 350 230 330 300 326C380 322 440 300 520 286C570 277 610 262 640 256V400Z'/%3E %3Cpath fill='%237d9a5c' d='M380 400C430 372 500 350 560 338C600 330 625 318 640 312V400Z'/%3E %3Cpath fill='%23b9b3a5' d='M488 384Q508 366 540 366Q566 360 590 368Q612 364 640 372V400H470Z'/%3E %3Cpath fill='%23d0cabb' d='M520 372Q548 362 580 368Q560 376 520 372Z'/%3E %3Cg fill='%235f7f4a'%3E%3Cellipse cx='520' cy='356' rx='20' ry='10'/%3E%3Cellipse cx='548' cy='350' rx='14' ry='8'/%3E%3Cellipse cx='470' cy='372' rx='16' ry='8'/%3E%3C/g%3E %3Cpath fill='%236a5a46' d='M590 378C594 340 590 304 582 276C576 256 570 240 560 226L574 222C588 238 598 256 604 278C614 304 616 340 618 378Z'/%3E %3Cg fill='none' stroke='%236a5a46' stroke-linecap='round'%3E%3Cpath stroke-width='5' d='M584 282C560 264 530 254 506 252'/%3E%3Cpath stroke-width='5' d='M592 264C614 246 638 238 662 232'/%3E%3Cpath stroke-width='4' d='M582 298C558 292 532 294 514 302'/%3E%3Cpath stroke-width='4' d='M598 292C620 282 642 280 662 284'/%3E%3C/g%3E %3Cg fill='%23587a45'%3E%3Cellipse cx='520' cy='238' rx='46' ry='26'/%3E%3Cellipse cx='562' cy='214' rx='52' ry='28'/%3E%3Cellipse cx='612' cy='226' rx='50' ry='26'/%3E%3Cellipse cx='644' cy='248' rx='40' ry='24'/%3E%3Cellipse cx='500' cy='270' rx='34' ry='18'/%3E%3Cellipse cx='582' cy='252' rx='56' ry='24'/%3E%3C/g%3E %3Cg fill='%237a9a58'%3E%3Cellipse cx='530' cy='228' rx='38' ry='20'/%3E%3Cellipse cx='572' cy='204' rx='44' ry='22'/%3E%3Cellipse cx='620' cy='218' rx='40' ry='20'/%3E%3Cellipse cx='642' cy='236' rx='34' ry='18'/%3E%3Cellipse cx='508' cy='258' rx='28' ry='14'/%3E%3Cellipse cx='590' cy='240' rx='40' ry='18'/%3E%3C/g%3E %3Cg fill='%23a0b676'%3E%3Cellipse cx='540' cy='218' rx='22' ry='10'/%3E%3Cellipse cx='588' cy='198' rx='26' ry='10'/%3E%3Cellipse cx='630' cy='212' rx='22' ry='9'/%3E%3Cellipse cx='560' cy='236' rx='24' ry='9'/%3E%3Cellipse cx='516' cy='250' rx='18' ry='7'/%3E%3C/g%3E %3C/svg%3E");
+  }
+  /* Reading a travel post: the scene sits at the bottom-right of the reading panel, with the panel colour washed over it. */
+  /* Filtering the Home feed by the travel tag: the same scene on the Writing card. Nothing else changes. */
+  body[data-travel="read"] #panel .body,
+  body.homeview[data-travel="home"] .v2-card[aria-labelledby="v2WriteHeading"] {
+    background-image: linear-gradient(var(--travel-wash), var(--travel-wash)), var(--travel-scene);
+    background-repeat: no-repeat;
+    background-position: 0 0, right bottom;
+    background-size: 100% 100%, min(135%, 720px) auto;      /* larger than the panel: the left, misty part is cropped and the tree stays at the right edge */
+  }
+  body.homeview[data-travel="home"] .v2-card[aria-labelledby="v2WriteHeading"] { background-size: 100% 100%, auto 135%; }
+  /* Quiet text gets a little darker while the scene is behind it, so small grey text keeps its contrast. */
+  body[data-travel="read"] #panel,
+  body.homeview[data-travel="home"] .v2-card[aria-labelledby="v2WriteHeading"] { --quiet: var(--text-2); }
+  /* Neon (dark): pale, ghosted shapes instead of a wash. */
+  body[data-style="neon"] {
+    --travel-wash: transparent;
+    --travel-scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 400' preserveAspectRatio='xMaxYMax slice'%3E %3Cdefs%3E %3ClinearGradient id='a' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%2322222e' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%2322222e' stop-opacity='0.5'/%3E%3Cstop offset='1' stop-color='%2322222e' stop-opacity='0.8'/%3E%3C/linearGradient%3E %3ClinearGradient id='b' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23272733' stop-opacity='0'/%3E%3Cstop offset='.45' stop-color='%23272733' stop-opacity='0.55'/%3E%3Cstop offset='1' stop-color='%23272733' stop-opacity='0.85'/%3E%3C/linearGradient%3E %3ClinearGradient id='c' x1='0' x2='1'%3E%3Cstop offset='.15' stop-color='%232c2c3a' stop-opacity='0'/%3E%3Cstop offset='.6' stop-color='%232c2c3a' stop-opacity='0.65'/%3E%3Cstop offset='1' stop-color='%232c2c3a' stop-opacity='0.9'/%3E%3C/linearGradient%3E %3ClinearGradient id='m' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%230d0d12' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%230d0d12' stop-opacity='0.5'/%3E%3Cstop offset='1' stop-color='%230d0d12' stop-opacity='0'/%3E%3C/linearGradient%3E %3C/defs%3E %3Cpath fill='url(%23a)' d='M0 290L90 262C130 250 160 236 205 222C235 212 262 214 290 224C330 238 360 225 400 205C440 188 470 196 510 204C550 212 600 196 640 180V400H0Z'/%3E %3Crect y='236' width='640' height='70' fill='url(%23m)'/%3E %3Cpath fill='url(%23b)' d='M0 330C60 318 120 300 180 292C240 284 290 300 340 290C400 278 440 250 500 248C560 246 600 232 640 222V400H0Z'/%3E %3Crect y='282' width='640' height='60' fill='url(%23m)'/%3E %3Cpath fill='url(%23c)' d='M120 400C170 350 230 330 300 326C380 322 440 300 520 286C570 277 610 262 640 256V400Z'/%3E %3Cpath fill='%2330303f' d='M380 400C430 372 500 350 560 338C600 330 625 318 640 312V400Z'/%3E %3Cpath fill='%23363648' d='M488 384Q508 366 540 366Q566 360 590 368Q612 364 640 372V400H470Z'/%3E %3Cpath fill='%233a3a4e' d='M520 372Q548 362 580 368Q560 376 520 372Z'/%3E %3Cg fill='%2333334a'%3E%3Cellipse cx='520' cy='356' rx='20' ry='10'/%3E%3Cellipse cx='548' cy='350' rx='14' ry='8'/%3E%3Cellipse cx='470' cy='372' rx='16' ry='8'/%3E%3C/g%3E %3Cpath fill='%233a3a4e' d='M590 378C594 340 590 304 582 276C576 256 570 240 560 226L574 222C588 238 598 256 604 278C614 304 616 340 618 378Z'/%3E %3Cg fill='none' stroke='%233a3a4e' stroke-linecap='round'%3E%3Cpath stroke-width='5' d='M584 282C560 264 530 254 506 252'/%3E%3Cpath stroke-width='5' d='M592 264C614 246 638 238 662 232'/%3E%3Cpath stroke-width='4' d='M582 298C558 292 532 294 514 302'/%3E%3Cpath stroke-width='4' d='M598 292C620 282 642 280 662 284'/%3E%3C/g%3E %3Cg fill='%232f2f42'%3E%3Cellipse cx='520' cy='238' rx='46' ry='26'/%3E%3Cellipse cx='562' cy='214' rx='52' ry='28'/%3E%3Cellipse cx='612' cy='226' rx='50' ry='26'/%3E%3Cellipse cx='644' cy='248' rx='40' ry='24'/%3E%3Cellipse cx='500' cy='270' rx='34' ry='18'/%3E%3Cellipse cx='582' cy='252' rx='56' ry='24'/%3E%3C/g%3E %3Cg fill='%2335354a'%3E%3Cellipse cx='530' cy='228' rx='38' ry='20'/%3E%3Cellipse cx='572' cy='204' rx='44' ry='22'/%3E%3Cellipse cx='620' cy='218' rx='40' ry='20'/%3E%3Cellipse cx='642' cy='236' rx='34' ry='18'/%3E%3Cellipse cx='508' cy='258' rx='28' ry='14'/%3E%3Cellipse cx='590' cy='240' rx='40' ry='18'/%3E%3C/g%3E %3Cg fill='%233a3a50'%3E%3Cellipse cx='540' cy='218' rx='22' ry='10'/%3E%3Cellipse cx='588' cy='198' rx='26' ry='10'/%3E%3Cellipse cx='630' cy='212' rx='22' ry='9'/%3E%3Cellipse cx='560' cy='236' rx='24' ry='9'/%3E%3Cellipse cx='516' cy='250' rx='18' ry='7'/%3E%3C/g%3E %3C/svg%3E");
+  }
+  @media (forced-colors: active), (prefers-contrast: more) {
+    body[data-travel="read"] #panel .body,
+    body.homeview[data-travel="home"] .v2-card[aria-labelledby="v2WriteHeading"] { background-image: none; }
+  }
+
 </style>
 <script>
 // Umami analytics: loads only on the live site (never on localhost or file://).
@@ -371,6 +520,9 @@ function trackPage(url, title) {
 </script>
 </head>
 <body>
+
+
+
 <aside id="side">
   <h1><button class="sidebrand" id="sideBrand" type="button" title="Home: the whole graph">Mehul Patankar</button></h1>
   <div class="role">Engineering Manager. Still curious. Still learning.</div>
@@ -399,6 +551,60 @@ function trackPage(url, title) {
     <button class="help" id="helpBtn" type="button" aria-label="How to explore the graph" aria-expanded="false" aria-controls="help" title="How to explore">?</button>
   </div>
 </header>
+
+<main id="v2Home" aria-label="Personal Portal Overview">
+  <div class="v2-grid">
+    <aside class="v2-sidebar" aria-label="Career and Identity">
+      <h1>Mehul Patankar</h1>
+      <div class="v2-role">Engineering Manager. Still curious. Still learning.</div>
+      <p class="v2-bio">22+ years in software, including 7+ years leading engineering teams across distributed systems, cloud platforms, delivery, and reliability—back to hands-on building with AI.</p>
+      <div class="v2-domains"><strong>Domains:</strong> Healthcare · Contact centres · Taxation · Advertising · Cloud data protection</div>
+      <div class="v2-sec-label">Career so far</div>
+      <ul class="v2-timeline">
+        <li><div class="v2-tl-step">2004 · Mainframes</div><div class="v2-tl-detail">COBOL, JCL, DB2 — enterprise systems &amp; debugging</div></li>
+        <li><div class="v2-tl-step">2014 · Big Data</div><div class="v2-tl-detail">Hadoop, Spark &amp; distributed data workflows</div></li>
+        <li><div class="v2-tl-step">2019 · Engineering Leadership</div><div class="v2-tl-detail">Leading cloud teams, delivery, reliability &amp; people</div></li>
+        <li class="now"><div class="v2-tl-step">Now · Hands-on AI &amp; Building</div><div class="v2-tl-detail">Agents, RAG, embeddings &amp; practical personal tools</div></li>
+      </ul>
+      <div class="v2-links">
+        <button type="button" data-v2-open="about/index">My Story →</button>
+        <a href="https://github.com/mehulp" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <div class="v2-quote" id="v2Quote"></div>
+    </aside>
+
+    <div class="v2-main">
+      <section class="v2-card" aria-labelledby="v2ProjHeading">
+        <div class="v2-head-row">
+          <h2 id="v2ProjHeading">Selected Projects</h2>
+          <button type="button" class="v2-link-btn" data-v2-section="projects">All projects &amp; intro →</button>
+        </div>
+        <div class="v2-proj-grid" id="v2ProjGrid"></div>
+      </section>
+
+      <section class="v2-card" aria-labelledby="v2WriteHeading">
+        <div class="v2-head-row">
+          <h2 id="v2WriteHeading">Writing &amp; Notes</h2>
+          <button type="button" class="v2-link-btn" data-v2-section="blog">All posts →</button>
+        </div>
+        <div class="v2-filters" id="v2WriteFilters" role="group" aria-label="Filter writing"></div>
+        <div class="v2-tag-filters" id="v2WriteTags" role="group" aria-label="Filter by tag" hidden></div>
+        <div class="v2-feed-list" id="v2WriteList"></div>
+      </section>
+
+      <section class="v2-card" aria-labelledby="v2ReadHeading">
+        <div class="v2-head-row">
+          <h2 id="v2ReadHeading">Reading</h2>
+          <span class="v2-read-src">Subscribed blogs &amp; notes</span>
+        </div>
+        <div id="v2ReadList"></div>
+      </section>
+
+    </div>
+  </div>
+</main>
+<div id="v2Backdrop" aria-hidden="true"></div>
+
 <div id="help" class="card" role="dialog" aria-label="How to explore the graph" hidden>
   <button class="x" id="helpX" type="button" aria-label="Close help">×</button>
   <h3>How to explore</h3>
@@ -441,6 +647,15 @@ function trackPage(url, title) {
 <!-- Loads the two files build.py writes, so window.GRAPH_DATA and window.PAGES_DATA exist. -->
 <script src="graph-data.js"></script>
 <script src="pages-data.js"></script>
+<script>
+(function() {
+  var rs = document.createElement('script');
+  rs.src = 'reading-data.js';
+  rs.async = false;
+  rs.onerror = function() {};
+  document.head.appendChild(rs);
+})();
+</script>
 <script src="quotes-data.js"></script>
 <script>
 // ---------- design options ----------
@@ -810,7 +1025,7 @@ function openPage(id, fromHash, fresh, via) {
   document.getElementById('crumb').textContent = n.kind === 'section' ? 'Section' : SECTIONS[n.section].title;
   panelBody.innerHTML = n.kind === 'section' ? sectionHtml(n) : `
     <h1>${n.title}</h1>
-    <div class="meta">${SECTIONS[n.section].title}${n.date ? ' · ' + fmtDate(n.date) + '' : ''}</div>
+    <div class="meta">${SECTIONS[n.section].title}${n.date ? ' · ' + fmtDate(n.date) + '' : ''}${n.status ? ' · <span class="v2-badge">' + esc(n.status) + '</span>' : ''}</div>
     <div class="chips">${n.tags.map(t => `<button class="chip" data-tag="${t}">#${t}</button>`).join('')}</div>
     <div class="content">${(window.PAGES_DATA[n.id] || {}).html || ''}</div>
     <div class="connected"><h4>Connected to</h4>${others.length ? others.map(o => `<button data-open="${o.id}">${o.title}<span>${SECTIONS[o.section].title}</span></button>`).join('') : '<div class="meta">Nothing yet</div>'}</div>`;
@@ -866,7 +1081,7 @@ panelBody.addEventListener('click', e => {
   }
   const t = e.target.closest('[data-tag],[data-open]'); if (!t) return;
   if (t.dataset.open) openPage(t.dataset.open, false, false, 'connected');
-  else { if (openId) delete scrollPos[openId]; openId = null; panel.classList.remove('open'); document.body.classList.remove('reading'); setView('graph'); pinNode(byId['tag:' + t.dataset.tag]); }
+  else { if (openId) delete scrollPos[openId]; openId = null; panel.classList.remove('open'); document.body.classList.remove('reading'); if (document.body.classList.contains('homeview')) { document.body.classList.remove('homeview'); const tog = document.getElementById('v2ModeToggle'); if (tog) tog.textContent = '← Overview'; try { localStorage.setItem('portal-v2-view', 'map'); } catch (err) {} sizeGraph(); measureHeader(); } setView('graph'); pinNode(byId['tag:' + t.dataset.tag]); }
 });
 document.getElementById('closeBtn').onclick = closePanel;
 document.getElementById('copyBtn').onclick = async e => {
@@ -977,7 +1192,7 @@ function search(text) {
   results.innerHTML = hits.length ? hits.map((n, i) => `<button data-i="${i}" class="${i === 0 ? 'active' : ''}">${n.title}<span class="kind">${n.kind === 'page' ? SECTIONS[n.section].title : n.kind}</span></button>`).join('') : '<div class="meta" style="padding:10px 12px">No matches</div>';
   results.style.display = 'block';
 }
-function choose(n) { results.style.display = 'none'; q.value = ''; q.blur(); trackEvent('search_select', { kind: n.kind, id: n.id }); if (n.kind === 'page') openPage(n.id, false, false, 'search'); else if (n.kind === 'section') { setView('graph'); openSection(n.section, false, false, 'search'); } else { setView('graph'); pinNode(n); } }
+function choose(n) { results.style.display = 'none'; q.value = ''; q.blur(); trackEvent('search_select', { kind: n.kind, id: n.id }); if (n.kind === 'page') openPage(n.id, false, false, 'search'); else if (n.kind === 'section') { setView('graph'); openSection(n.section, false, false, 'search'); } else { if (document.body.classList.contains('homeview')) { document.body.classList.remove('homeview'); const tog = document.getElementById('v2ModeToggle'); if (tog) tog.textContent = '← Overview'; try { localStorage.setItem('portal-v2-view', 'map'); } catch (err) {} sizeGraph(); measureHeader(); } setView('graph'); pinNode(n); } }
 q.addEventListener('input', () => search(q.value));
 q.addEventListener('keydown', e => {
   if (!hits.length) return;
@@ -1400,6 +1615,298 @@ setTimeout(revealGraph, 1500);   // safety net: never leave the page blank
 applyOptions();
 if (window.innerWidth < 720) setView('list');
 setTimeout(fromHash, 300);
+
+
+// ---------- V2 Editorial Layer + Optional 3D Map Toggle ----------
+(function initV2Layer() {
+  const V2_PREF_KEY = 'portal-v2-view';
+  const V2_STYLE_KEY = 'portal-v2-style';
+  let activeFilter = 'all';
+
+  // Header controls: Paper/Neon switch (for editorial view) + 3D Map toggle
+  const controls = document.querySelector('header#top .controls');
+  let styleToggleEl = null;
+  if (controls) {
+    styleToggleEl = document.createElement('div');
+    styleToggleEl.className = 'v2-style-toggle';
+    styleToggleEl.id = 'v2StyleToggle';
+    styleToggleEl.setAttribute('role', 'group');
+    styleToggleEl.setAttribute('aria-label', 'Editorial theme');
+    styleToggleEl.innerHTML = '<button type="button" data-v2-style="paper">Paper</button><button type="button" data-v2-style="neon">Neon</button>';
+    controls.insertBefore(styleToggleEl, controls.firstChild);
+
+    const mapBtn = document.createElement('button');
+    mapBtn.type = 'button';
+    mapBtn.className = 'btn primary';
+    mapBtn.id = 'v2ModeToggle';
+    mapBtn.textContent = '3D Map';
+    controls.insertBefore(mapBtn, styleToggleEl.nextSibling);
+
+    mapBtn.addEventListener('click', () => {
+      const isHome = document.body.classList.contains('homeview');
+      setV2Home(!isHome);
+    });
+  }
+
+  function syncV2StyleButtons() {
+    if (!styleToggleEl) return;
+    const current = opt.style === 'neon' ? 'neon' : 'paper';
+    styleToggleEl.querySelectorAll('[data-v2-style]').forEach(btn => {
+      const isOn = btn.dataset.v2Style === current;
+      btn.classList.toggle('on', isOn);
+      btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+    });
+  }
+
+  if (styleToggleEl) {
+    styleToggleEl.addEventListener('click', e => {
+      const btn = e.target.closest('[data-v2-style]');
+      if (!btn) return;
+      const chosen = btn.dataset.v2Style === 'neon' ? 'neon' : 'paper';
+      try { localStorage.setItem(V2_STYLE_KEY, chosen); } catch (err) {}
+      opt.style = chosen;
+      applyOptions();
+      syncV2StyleButtons();
+      trackEvent('v2_style_toggle', { style: chosen });
+    });
+  }
+
+  function setV2Home(enableHome) {
+    document.body.classList.toggle('homeview', enableHome);
+    const toggle = document.getElementById('v2ModeToggle');
+    if (toggle) toggle.textContent = enableHome ? '3D Map' : '← Overview';
+    try { localStorage.setItem(V2_PREF_KEY, enableHome ? 'home' : 'map'); } catch (e) {}
+    if (enableHome) {
+      let v2Style = 'paper';
+      try { v2Style = localStorage.getItem(V2_STYLE_KEY) === 'neon' ? 'neon' : 'paper'; } catch (e) {}
+      if (opt.style !== v2Style) {
+        opt.style = v2Style;
+        applyOptions();
+      }
+      syncV2StyleButtons();
+      measureHeader();
+    } else {
+      setView('graph');
+      sizeGraph();
+      measureHeader();
+      setTimeout(() => fitView(600), 120);
+    }
+  }
+
+  // Default to editorial homeview with Paper theme on load
+  let savedMode = 'home';
+  try { savedMode = localStorage.getItem(V2_PREF_KEY) || 'home'; } catch (e) {}
+  setV2Home(savedMode === 'home');
+
+  const v2Backdrop = document.getElementById('v2Backdrop');
+  if (v2Backdrop) v2Backdrop.addEventListener('click', () => closePanel());
+
+  // Keep brand button returning to Overview when in homeview
+  const brandBtn = document.getElementById('brand');
+  if (brandBtn) {
+    const origBrandClick = brandBtn.onclick;
+    brandBtn.onclick = () => {
+      if (document.body.classList.contains('homeview')) {
+        if (panel.classList.contains('open')) closePanel();
+        window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' });
+      } else if (origBrandClick) {
+        origBrandClick();
+      }
+    };
+  }
+
+  // Sync quote into #v2Quote
+  const baseRenderQuote = window.renderQuote;
+  function syncV2Quote(section, tags = []) {
+    if (typeof baseRenderQuote === 'function') baseRenderQuote(section, tags);
+    const sideQ = document.getElementById('sideQuote');
+    const v2Q = document.getElementById('v2Quote');
+    if (sideQ && v2Q) v2Q.innerHTML = sideQ.innerHTML;
+  }
+  window.renderQuote = syncV2Quote;
+  syncV2Quote();
+
+  // Render Selected Projects (capped at 4 cards; full list via All projects & intro ->)
+  const projGrid = document.getElementById('v2ProjGrid');
+  const projPages = pageNodes.filter(p => p.section === 'projects').slice(0, 4);
+  // The badge and the two links come from each project page's front matter (status, live_url, repo_url): see the README.
+  if (projGrid) {
+    projGrid.innerHTML = projPages.map(p => {
+      const linksHtml = [
+        p.live_url ? `<a href="${esc(p.live_url)}" target="_blank" rel="noopener">Try App ↗</a>` : '',
+        p.repo_url ? `<a href="${esc(p.repo_url)}" target="_blank" rel="noopener">GitHub ↗</a>` : '',
+        `<button type="button" data-v2-open="${esc(p.id)}">Read story →</button>`
+      ].filter(Boolean).join('');
+      return `<article class="v2-proj">
+        <div>
+          <div class="v2-proj-top">
+            <h3>${esc(p.title)}</h3>
+            <span class="v2-badge">${esc(p.status || 'Project')}</span>
+          </div>
+          <p>${esc(p.summary || '')}</p>
+        </div>
+        <div class="v2-proj-actions">${linksHtml}</div>
+      </article>`;
+    }).join('');
+  }
+
+  // Render Writing & Notes (section tabs first; real tags appear dynamically inside Blog / Journal / System design)
+  const writeFiltersEl = document.getElementById('v2WriteFilters');
+  const writeTagsEl = document.getElementById('v2WriteTags');
+  const writeListEl = document.getElementById('v2WriteList');
+  let activeTag = null;
+  const filterDefs = [
+    { key: 'all', label: 'All' },
+    { key: 'blog', label: 'Blog' },
+    { key: 'journal', label: 'Journal' },
+    { key: 'system-design', label: 'System design' }
+  ];
+
+  function renderWritingFeed() {
+    if (writeFiltersEl) {
+      writeFiltersEl.innerHTML = filterDefs.map(f => `<button type="button" class="v2-filter ${activeFilter === f.key ? 'on' : ''}" data-wf="${f.key}">${esc(f.label)}</button>`).join('');
+    }
+    const sectionPages = pageNodes
+      .filter(p => p.section !== 'projects' && p.section !== 'about')
+      .filter(p => activeFilter === 'all' ? true : p.section === activeFilter)
+      .sort(byNewest);
+
+    // Show dynamic tag pills only when a specific writing category is selected and has actual tags
+    if (writeTagsEl) {
+      if (activeFilter === 'all') {
+        activeTag = null;
+        writeTagsEl.hidden = true;
+        writeTagsEl.innerHTML = '';
+      } else {
+        const tagSet = new Set();
+        sectionPages.forEach(p => (p.tags || []).forEach(t => { if (t) tagSet.add(t); }));
+        const availableTags = [...tagSet];
+        if (!availableTags.length) {
+          activeTag = null;
+          writeTagsEl.hidden = true;
+          writeTagsEl.innerHTML = '';
+        } else {
+          if (activeTag && !tagSet.has(activeTag)) activeTag = null;
+          writeTagsEl.hidden = false;
+          writeTagsEl.innerHTML = `<span class="v2-tag-label">Tags:</span>`
+            + `<button type="button" class="v2-tag-pill ${!activeTag ? 'on' : ''}" data-wtag="">All</button>`
+            + availableTags.map(t => `<button type="button" class="v2-tag-pill ${activeTag === t ? 'on' : ''}" data-wtag="${esc(t)}">#${esc(t)}</button>`).join('');
+        }
+      }
+    }
+
+    if (!writeListEl) return;
+    const candidates = activeTag
+      ? sectionPages.filter(p => (p.tags || []).includes(activeTag))
+      : sectionPages;
+
+    writeListEl.innerHTML = candidates.length
+      ? candidates.map(p => {
+          const tagStr = (p.tags || []).map(t => '#' + t).join(' ');
+          return `<a class="v2-feed-item" href="#/read/${esc(p.id)}" data-v2-open="${esc(p.id)}">
+            <div class="v2-feed-main">
+              <div class="v2-feed-title">${esc(p.title)}</div>
+              <div class="v2-feed-sub">${esc(p.summary || '')}${tagStr ? ' · ' + esc(tagStr) : ''}</div>
+            </div>
+            <div class="v2-feed-meta">${esc(SECTIONS[p.section] ? SECTIONS[p.section].title : p.section)}${p.date ? ' · ' + esc(fmtDate(p.date)) : ''}</div>
+          </a>`;
+        }).join('')
+      : `<div class="v2-read-src">No posts under this filter yet.</div>`;
+  }
+
+  if (writeFiltersEl) {
+    writeFiltersEl.addEventListener('click', e => {
+      const btn = e.target.closest('[data-wf]');
+      if (!btn) return;
+      activeFilter = btn.dataset.wf;
+      activeTag = null;
+      renderWritingFeed();
+    });
+  }
+  if (writeTagsEl) {
+    writeTagsEl.addEventListener('click', e => {
+      const btn = e.target.closest('[data-wtag]');
+      if (!btn) return;
+      activeTag = btn.dataset.wtag || null;
+      renderWritingFeed();
+    });
+  }
+  renderWritingFeed();
+
+  // Render Reading (reads window.READING_DATA if supplied)
+  function renderReadingList() {
+    const readListEl = document.getElementById('v2ReadList');
+    const readingItems = Array.isArray(window.READING_DATA) ? window.READING_DATA : [];
+    if (!readListEl) return;
+    if (readingItems.length) {
+      readListEl.innerHTML = readingItems.map(item => `
+        <div class="v2-read-item">
+          <div class="v2-read-top">
+            <a class="v2-read-link" href="${esc(item.url || '#')}" target="_blank" rel="noopener noreferrer">${esc(item.title || 'Untitled link')} ↗</a>
+            <span class="v2-read-src">${esc(item.source || '')}${item.date ? ' · ' + esc(fmtDate(item.date)) : ''}</span>
+          </div>
+          ${item.comment && String(item.comment).trim() ? `<div class="v2-read-comment">“${esc(item.comment.trim())}”</div>` : ''}
+        </div>
+      `).join('');
+    } else {
+      readListEl.innerHTML = `<div class="v2-read-src">Curated links from blogs and newsletters I follow will appear here as I add notes.</div>`;
+    }
+  }
+  renderReadingList();
+  window.addEventListener('load', renderReadingList);
+
+
+  // Sync data-style on body so Paper-only background texture toggles cleanly with Paper / Neon
+  function syncBodyStyleAttr() {
+    document.body.setAttribute('data-style', opt.style || 'paper');
+  }
+  const baseApplyOptions = window.applyOptions;
+  if (typeof baseApplyOptions === 'function') {
+    window.applyOptions = function(changed) {
+      baseApplyOptions(changed);
+      syncBodyStyleAttr();
+      if (typeof syncV2StyleButtons === 'function') syncV2StyleButtons();
+    };
+  }
+  syncBodyStyleAttr();
+
+    // Wire v2 drawer/section actions into existing panel logic
+  document.addEventListener('click', e => {
+    const openBtn = e.target.closest('[data-v2-open]');
+    if (openBtn) {
+      e.preventDefault();
+      openPage(openBtn.dataset.v2Open, false, false, 'v2_home');
+      return;
+    }
+    const secBtn = e.target.closest('[data-v2-section]');
+    if (secBtn) {
+      e.preventDefault();
+      openSection(secBtn.dataset.v2Section, false, false, 'v2_home');
+    }
+  });
+})();
+
 </script>
+
+<script>
+// Travel context: sets body[data-travel] to "read" (a travel post is open) or "home" (the Home feed is filtered by the travel tag), and removes it otherwise.
+(function () {
+  const panelEl = document.getElementById('panel'), panelBodyEl = document.getElementById('panelBody'), tagsEl = document.getElementById('v2WriteTags');
+  function syncTravel() {
+    const reading = panelEl.classList.contains('open') && !!panelBodyEl.querySelector('.chip[data-tag="travel"]');   // a page with the travel tag
+    const filtering = document.body.classList.contains('homeview') && !!document.querySelector('.v2-tag-pill.on[data-wtag="travel"]');
+    if (reading) document.body.dataset.travel = 'read';
+    else if (filtering) document.body.dataset.travel = 'home';
+    else delete document.body.dataset.travel;
+  }
+  const watch = new MutationObserver(syncTravel);
+  watch.observe(panelEl, { attributes: true, attributeFilter: ['class'] });                 // a page opens or closes
+  watch.observe(panelBodyEl, { childList: true });                                         // another page replaces the one shown
+  watch.observe(document.body, { attributes: true, attributeFilter: ['class'] });          // Home <-> 3D Map
+  if (tagsEl) watch.observe(tagsEl, { childList: true, subtree: true });                   // the Home feed's tag filter changes
+  syncTravel();
+})();
+</script>
+
 </body>
 </html>

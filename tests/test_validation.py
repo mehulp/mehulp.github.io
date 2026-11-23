@@ -175,3 +175,50 @@ def test_existing_tag_names_are_never_changed(tmp_path):
     _, _, nodes, _ = run(tmp_path, tmp_path)
     assert next(n for n in nodes if n["id"] == "projects/x")["tags"] == ["ai", "llm", "rag", "agents", "embeddings"]
     assert {n["title"] for n in nodes if n["kind"] == "tag"} == {"#ai", "#llm", "#rag", "#agents", "#embeddings"}
+
+
+# ---------- optional project-card fields: status, live_url, repo_url ----------
+
+def test_status_and_links_reach_the_page_node_and_only_when_set(tmp_path):
+    write_page(tmp_path, "projects/a", extra="status: Live App\nlive_url: https://example.com/app/\nrepo_url: https://github.com/x/a\n")
+    write_page(tmp_path, "projects/b")
+    err, _, nodes, _ = run(tmp_path, tmp_path)
+    assert err is None
+    a = next(n for n in nodes if n["id"] == "projects/a"); b = next(n for n in nodes if n["id"] == "projects/b")
+    assert a["status"] == "Live App" and a["live_url"] == "https://example.com/app/" and a["repo_url"] == "https://github.com/x/a"
+    assert not any(k in b for k in ("status", "live_url", "repo_url"))
+
+
+@pytest.mark.parametrize("line, field", [
+    ("live_url: javascript:alert(1)", "live_url"),     # not a web address
+    ("repo_url: github.com/x/a", "repo_url"),          # no scheme
+    ("repo_url: ftp://example.com/a", "repo_url"),     # not http(s)
+    ("live_url: 42", "live_url"),                       # not text
+])
+def test_a_bad_link_field_stops_the_build_with_a_clear_message(tmp_path, line, field):
+    write_page(tmp_path, "projects/x", extra=line + "\n")
+    err, *_ = run(tmp_path, tmp_path)
+    assert err and "content/projects/x.md" in err and field in err and "http://" in err
+
+
+@pytest.mark.parametrize("line", ["status: ''", "status: 7", "status: This badge text is far too long to fit"])
+def test_a_bad_status_stops_the_build(tmp_path, line):
+    write_page(tmp_path, "projects/x", extra=line + "\n")
+    err, *_ = run(tmp_path, tmp_path)
+    assert err and "status must be short text" in err
+
+
+def test_a_draft_with_a_bad_link_only_warns(tmp_path):
+    write_page(tmp_path, "projects/ok")
+    write_page(tmp_path, "projects/draft", visibility="draft", extra="live_url: nonsense\n")
+    err, warnings, nodes, _ = run(tmp_path, tmp_path)
+    assert err is None and any("(draft, not built)" in w and "live_url" in w for w in warnings)
+    assert all(n["id"] != "projects/draft" for n in nodes)
+
+
+def test_the_real_project_pages_carry_their_status_and_links(tmp_path):
+    err, _, nodes, _ = run(REAL_CONTENT, tmp_path)
+    assert err is None
+    by = {n["id"]: n for n in nodes}
+    assert by["projects/study-hub"]["status"] == "Live App" and by["projects/study-hub"]["live_url"].startswith("https://")
+    assert by["projects/job-copilot"]["status"] == "Early Dev" and "live_url" not in by["projects/job-copilot"]

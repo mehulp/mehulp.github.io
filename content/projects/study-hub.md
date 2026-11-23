@@ -4,12 +4,13 @@ section: projects
 date: 2026-11-20
 tags: [python, fastapi, react, microservices]
 visibility: public
+status: Live App
+live_url: https://study-hub.mehul-patankar.workers.dev/
+repo_url: https://github.com/mehulp/study-hub
 summary: One place to organise my learning resources and keep track of what I'm studying.
 ---
 
 *One place to organise my learning resources and keep track of what I'm studying.*
-
-**Status:** Working application, with ongoing improvements
 
 ## How It Started
 

@@ -54,6 +54,7 @@ toc: true                  # optional; adds an "On this page" list from the ## h
 The text, in markdown. The title comes from the front matter, so don't repeat it as a `#` heading.
 ```
 
+- **Project cards on Home:** a page in `projects` can add `status: Live App` (a short badge, up to 24 characters), `live_url:` (shows "Try App") and `repo_url:` (shows "GitHub"), all optional. Both URLs must start with `http://` or `https://`, or the build stops. A project without `status` gets the badge "Project".
 - **Draft or public:** only `visibility: public` is published. Everything else is skipped, so a draft can live in the repo safely.
 - **Links between pages:** write a normal relative markdown link, such as `[My Story](../about/index.md)`. The build turns it into a link on the site and a connection in the graph.
 - **External links:** use an HTML link that opens in a new tab: `<a href="https://..." target="_blank" rel="noopener">text</a>`.

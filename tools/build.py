@@ -71,6 +71,9 @@ def read_sections(content_dir):
 
 
 REQUIRED = ["title", "section", "tags", "summary"]
+# Optional front matter shown on the Home project cards: a short status badge and two links.
+STATUS_MAX = 24
+LINK_FIELDS = ("live_url", "repo_url")
 
 # ---------- step 4: keep public pages, turn markdown into HTML ----------
 
@@ -160,8 +163,12 @@ def build_graph(pages):
     for key, title in SECTION_TITLES.items():
         add({"id": "section:" + key, "kind": "section", "section": key, "title": title})
     for p in pages:
-        add({"id": p["id"], "kind": "page", "section": p["section"], "title": p["title"],
-             "summary": p["summary"], "date": p.get("date"), "tags": p["tags"]})
+        node = {"id": p["id"], "kind": "page", "section": p["section"], "title": p["title"],
+                "summary": p["summary"], "date": p.get("date"), "tags": p["tags"]}
+        for field in ("status",) + LINK_FIELDS:   # optional; only present when the page sets them
+            if p.get(field):
+                node[field] = p[field]
+        add(node)
         for tag in p["tags"]:
             if "tag:" + tag not in by_id:
                 add({"id": "tag:" + tag, "kind": "tag", "title": "#" + tag})
@@ -294,6 +301,13 @@ def validate_content(pages, built_ids):
         if not isinstance(section, str) or section not in SECTION_TITLES:
             problem(f"section {section!r} is not one of: {', '.join(SECTION_TITLES)}. "
                     f"Put the file in one of those folders under content/, or correct `section:` in the front matter.")
+        status = p.get("status")
+        if status is not None and (not isinstance(status, str) or not status.strip() or len(status) > STATUS_MAX):
+            problem(f"status must be short text of at most {STATUS_MAX} characters, like  status: Live App  (found {status!r}).")
+        for field in LINK_FIELDS:
+            url = p.get(field)
+            if url is not None and (not isinstance(url, str) or not re.match(r"^https?://\S+$", url)):
+                problem(f"{field} must be a web address starting with http:// or https:// (found {url!r}).")
         tags = p.get("tags")
         if tags is None:
             continue   # a missing tags line is reported above

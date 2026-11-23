@@ -4,12 +4,13 @@ section: projects
 date: 2026-11-20
 tags: [javascript, ai, building]
 visibility: public
+status: Live App
+live_url: https://mehulp.github.io/interview-pal/
+repo_url: https://github.com/mehulp/interview-pal
 summary: Practising interview answers, one question at a time.
 ---
 
 *Practising interview answers, one question at a time.*
-
-**Status:** Working application, with ongoing improvements
 
 ## How It Started
 
@@ -45,7 +46,7 @@ The idea is to make interview preparation more practical, rather than just readi
 
 I built InterviewPal using **HTML, CSS and JavaScript**.
 
-This time I kept the architecture simple and decided not to use a backend. The application runs in the browser, with question sets, practice sessions and recordings stored locally.
+I wanted to keep things simple, so I decided not to use a backend. The application runs in the browser, with question sets, practice sessions and recordings stored locally.
 
 It uses browser features such as:
 
@@ -104,7 +105,7 @@ I also learned that AI-assisted development can speed things up, but reviewing a
 
 InterviewPal is a working application that I continue to improve.
 
-I've also connected it with [Study Hub](study-hub.md), allowing me to open interview practice from a learning plan and return to the plan afterwards.
+I've also connected it with Study Hub, allowing me to open interview practice from a learning plan and return to the plan afterwards.
 
 I'm exploring ways to improve feedback quality and make practice sessions more useful over time.
 
