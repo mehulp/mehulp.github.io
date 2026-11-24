@@ -1993,7 +1993,68 @@
     }
 
     body.homeview header#top .brand {
+      position: relative;
+      display: inline-grid;
+      align-items: center;
       font-size: 20px;
+    }
+
+    body.homeview header#top .brand-monogram,
+    body.homeview header#top .brand-full {
+      grid-area: 1 / 1;
+      transition: opacity 0.24s ease, transform 0.24s ease;
+    }
+
+    body.homeview header#top .brand-monogram {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--accent-text);
+      font-family: var(--head);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    body.homeview header#top .brand:hover .brand-monogram {
+      border-color: var(--accent);
+    }
+
+    body.homeview header#top .brand-full {
+      opacity: 0;
+      transform: translateY(4px);
+      pointer-events: none;
+    }
+
+    body.homeview header#top.scrolled .brand-monogram {
+      opacity: 0;
+      transform: translateY(-4px);
+      pointer-events: none;
+    }
+
+    body.homeview header#top.scrolled .brand-full {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    body:not(.homeview) .brand-monogram {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      body.homeview header#top .brand-monogram,
+      body.homeview header#top .brand-full {
+        transition: none;
+      }
     }
 
     body.homeview header#top .brand small {
@@ -2634,7 +2695,8 @@
   </aside>
   <header id="top">
     <div class="id">
-      <button class="brand" id="brand" type="button" title="Home: the whole graph">Mehul Patankar<small>Engineering
+      <button class="brand" id="brand" type="button" title="Home: the whole graph"><span class="brand-monogram"
+          aria-hidden="true">MP</span><span class="brand-full">Mehul Patankar</span><small>Engineering
           Manager. Still curious. Still learning.</small></button>
       <p class="lede" id="lede">Explore the connections between my projects, writing and ideas.</p>
       <p class="stats" id="stats"></p>
@@ -3887,6 +3949,24 @@
       let savedMode = 'home';
       try { savedMode = localStorage.getItem(V2_PREF_KEY) || 'home'; } catch (e) { }
       setV2Home(savedMode === 'home');
+
+      // Cross-fade MP monogram -> Mehul Patankar when sidebar <h1> scrolls out of view
+      const topHeaderEl = document.getElementById('top');
+      const sidebarHeadingEl = document.querySelector('.v2-sidebar h1');
+      if (topHeaderEl && sidebarHeadingEl && 'IntersectionObserver' in window) {
+        const nameObserver = new IntersectionObserver(
+          ([entry]) => {
+            const pastSidebarName = !entry.isIntersecting && entry.boundingClientRect.top < 76;
+            topHeaderEl.classList.toggle('scrolled', pastSidebarName);
+          },
+          {
+            root: null,
+            rootMargin: '-64px 0px 0px 0px',
+            threshold: 0
+          }
+        );
+        nameObserver.observe(sidebarHeadingEl);
+      }
 
       const v2Backdrop = document.getElementById('v2Backdrop');
       if (v2Backdrop) v2Backdrop.addEventListener('click', () => closePanel());
