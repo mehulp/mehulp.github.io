@@ -32,12 +32,14 @@ InterviewPal is a browser-based application that helps me practise for interview
 
 It allows me to:
 
-- Create and organise question sets for different topics.
+- Start from ready-made question packs on system design, behavioural and leadership topics.
+- Create and organise my own question sets for different topics.
 - Practise through guided rehearsals or mock interviews.
 - Answer questions by speaking or typing.
 - Use timers to practise keeping answers within a reasonable length.
 - Record and replay answers to see where I can improve.
 - Review practice sessions and track progress.
+- Practise just the questions I found hardest, picked from my practice history.
 - Get optional AI feedback on my answers.
 
 The idea is to make interview preparation more practical, rather than just reading and memorising answers.
@@ -105,7 +107,7 @@ I also learned that AI-assisted development can speed things up, but reviewing a
 
 InterviewPal is a working application that I continue to improve.
 
-I've also connected it with Study Hub, allowing me to open interview practice from a learning plan and return to the plan afterwards.
+I've also connected it with [Study Hub](study-hub.md). A learning plan opens the matching practice pack, and when I finish, a link takes me back to the plan with the session's results: only the counts, never my answers.
 
 I'm exploring ways to improve feedback quality and make practice sessions more useful over time.
 

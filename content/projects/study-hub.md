@@ -7,10 +7,10 @@ visibility: public
 status: Live App
 live_url: https://study-hub.mehul-patankar.workers.dev/
 repo_url: https://github.com/mehulp/study-hub
-summary: One place to organise my learning resources and keep track of what I'm studying.
+summary: A study plan, not a pile of bookmarks. What to read next, in order, with interview practice built in.
 ---
 
-*One place to organise my learning resources and keep track of what I'm studying.*
+*A study plan, not a pile of bookmarks. What to read next, in order, with interview practice built in.*
 
 ## How It Started
 
@@ -24,19 +24,23 @@ Study Hub grew out of an earlier bookmark management project I had been experime
 
 It also gave me a good opportunity to get back into hands-on development and revisit some of the architectural concepts I'd been working with as an Engineering Manager.
 
+Using it for my own preparation, I realised that a well-organised library still wasn't enough. What I actually needed was a plan: what to read next, in what order, and when to practise saying it out loud. So I reorganised the application around Learning Plans.
+
 ## What It Does
 
-Study Hub lets me save and organise learning resources in one place.
+Study Hub helps me plan what to study and work through it in order.
 
 I can:
 
-- Save articles, videos and other links with notes and tags.
-- Search and filter resources when I need them.
-- Group resources into Learning Plans and track my progress.
-- Create shared boards and invite others to view selected resources.
-- Copy resources from shared boards into my own library.
+- Start a ready-made track in one click, such as System Design Foundations or Behavioural and Leadership Interviews, with hand-picked resources and reading times.
+- Build my own Learning Plans, with a status, priority and target date for each resource.
+- See on the home page what to read next in each plan, and how far I've got.
+- Practise a plan's topic in [InterviewPal](interviewpal.md) and see the results back on the plan.
+- Save articles, videos and other links with notes and tags, and search and filter them.
+- Share a plan with a study partner, who can copy it into their own plans and follow it with their own progress.
+- Delete my account and everything in it whenever I want.
 
-The idea is fairly simple: spend less time searching for learning material and more time actually using it.
+The idea is fairly simple: spend less time deciding what to study and more time actually studying it.
 
 ## How It's Built
 
@@ -52,9 +56,9 @@ The backend is divided into five services:
 
 - **Gateway:** A single entry point for API requests.
 - **Auth:** Login, authentication and tokens.
-- **Items:** Learning resources, tags and Learning Plans.
-- **Board:** Shared boards and access permissions.
-- **Connectors:** Integrations with external sources, currently not part of the active application flow.
+- **Items:** Learning resources, tags, Learning Plans, ready-made tracks and practice results.
+- **Board:** Shared boards and plans, and who can access them.
+- **Connectors:** Receives resources sent in from other tools, using a personal token.
 
 Each service has its own responsibilities and database schema.
 
@@ -86,7 +90,15 @@ When someone shares a resource, the Board service stores a copy of the informati
 
 This avoids repeatedly calling the Items service whenever another user opens the board. The trade-off is that changes to the original resource may not automatically appear in the shared copy.
 
+A shared plan follows the same rule.
+
 It was a useful example of how even a small application can involve decisions around data ownership and consistency.
+
+**Connecting two applications without an API**
+
+InterviewPal has no server and no accounts, and I wanted to keep it that way. So the two applications talk only through links.
+
+A plan opens InterviewPal with the matching practice pack. When I finish, a "Back to study plan" link carries a short report back: how many questions I answered and how I rated them, never the answers themselves. The results only travel when I click the link.
 
 ## What I Learned
 
@@ -100,13 +112,14 @@ I've maintained an architecture and decision log alongside the code. Looking bac
 
 ## Where It Stands
 
-Study Hub is deployed and usable. The main features around organising resources, Learning Plans and shared boards are working.
+Study Hub is deployed and open to anyone with a free account. Learning Plans, ready-made tracks, sharing and the connection with [InterviewPal](interviewpal.md) are all working, so reading and practising are now part of the same flow.
 
-I'm continuing to improve it as part of my learning. One area I'm exploring is connecting Study Hub with [InterviewPal](interviewpal.md), so that learning resources and interview practice can be part of the same flow.
+I'm continuing to improve it as part of my learning.
 
 There's still room for improvement, but the application already serves the purpose for which I started building it.
 
 **Links**
 
 - <a href="https://study-hub.mehul-patankar.workers.dev/" target="_blank" rel="noopener">Try Study Hub</a>
+- <a href="https://study-hub.mehul-patankar.workers.dev/demo.mp4" target="_blank" rel="noopener">Watch the 75-second walkthrough</a>
 - <a href="https://github.com/mehulp/study-hub" target="_blank" rel="noopener">View the code on GitHub</a>
