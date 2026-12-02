@@ -74,6 +74,9 @@ REQUIRED = ["title", "section", "tags", "summary"]
 # Optional front matter shown on the Home project cards: a short status badge and two links.
 STATUS_MAX = 24
 LINK_FIELDS = ("live_url", "repo_url")
+# Optional: a faint photo behind one post's reading panel. A path under site/, such as images/trip.jpg (no leading slash, no "..").
+IMAGE_FIELD = "background_image"
+IMAGE_PATH = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_./-]*\.(?:jpe?g|png|webp)$")
 
 # ---------- step 4: keep public pages, turn markdown into HTML ----------
 
@@ -165,7 +168,7 @@ def build_graph(pages):
     for p in pages:
         node = {"id": p["id"], "kind": "page", "section": p["section"], "title": p["title"],
                 "summary": p["summary"], "date": p.get("date"), "tags": p["tags"]}
-        for field in ("status",) + LINK_FIELDS:   # optional; only present when the page sets them
+        for field in ("status",) + LINK_FIELDS + (IMAGE_FIELD,):   # optional; only present when the page sets them
             if p.get(field):
                 node[field] = p[field]
         add(node)
@@ -308,6 +311,9 @@ def validate_content(pages, built_ids):
             url = p.get(field)
             if url is not None and (not isinstance(url, str) or not re.match(r"^https?://\S+$", url)):
                 problem(f"{field} must be a web address starting with http:// or https:// (found {url!r}).")
+        image = p.get(IMAGE_FIELD)
+        if image is not None and (not isinstance(image, str) or not IMAGE_PATH.match(image) or ".." in image):
+            problem(f"{IMAGE_FIELD} must be a path under site/ ending in .jpg, .png or .webp, like  {IMAGE_FIELD}: images/trip.jpg  (found {image!r}).")
         tags = p.get("tags")
         if tags is None:
             continue   # a missing tags line is reported above
@@ -411,6 +417,8 @@ def main():
         print()
     if args.preview:
         shutil.copy(ROOT / "site" / "index.html", out / "index.html")   # the preview uses the current page design
+        if (ROOT / "site" / "images").is_dir():
+            shutil.copytree(ROOT / "site" / "images", out / "images", dirs_exist_ok=True)   # so a post's background photo shows in the preview
         print(f"PREVIEW (includes draft: {', '.join(args.preview)}). Not for publishing.")
         print(f"Open it with:  python3 -m http.server 8001 --directory {out}   then visit http://localhost:8001/#/read/{args.preview[0]}")
     return 0

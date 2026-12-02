@@ -2656,6 +2656,19 @@
         background-image: none;
       }
     }
+
+    /* ---------- A post with its own photo (front matter: background_image): a dim, sepia version behind the reading panel ---------- */
+    #panel[data-photo]::before {
+      content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      background: var(--post-photo) 50% 40% / cover no-repeat;
+      filter: sepia(0.9) saturate(0.8) contrast(0.95) brightness(1.08);
+      opacity: 0.15;
+    }
+    body[data-style="neon"] #panel[data-photo]::before { filter: sepia(0.9) brightness(0.75); opacity: 0.16; }
+    /* The photo replaces the generic travel scene on this post, and quiet text darkens a little to keep its contrast. */
+    body[data-travel="read"] #panel[data-photo] .body { background-image: none; }
+    #panel[data-photo] { --quiet: var(--text-2); }
+    @media (forced-colors: active), (prefers-contrast: more) { #panel[data-photo]::before { display: none; } }
   </style>
   <script>
     // Umami analytics: loads only on the live site (never on localhost or file://).
@@ -3275,6 +3288,9 @@
     <div class="content">${(window.PAGES_DATA[n.id] || {}).html || ''}</div>
     <div class="connected"><h4>Connected to</h4>${others.length ? others.map(o => `<button data-open="${o.id}">${o.title}<span>${SECTIONS[o.section].title}</span></button>`).join('') : '<div class="meta">Nothing yet</div>'}</div>`;
       openId = id;
+      // A post can carry its own faint photo (front matter: background_image). Set it for this page, or clear the last one's.
+      if (n.background_image) { panel.style.setProperty('--post-photo', 'url("' + n.background_image + '")'); panel.dataset.photo = '1'; }
+      else { panel.style.removeProperty('--post-photo'); delete panel.dataset.photo; }
       panelBody.scrollTop = keepTop;     // a different page starts at its top (the scroller is the panel body, not the window)
       if (fromHash && !fresh && !sameOpen && scrollPos[id]) panelBody.scrollTop = scrollPos[id];   // Back / Forward: back to where they were
       syncTop();

@@ -222,3 +222,28 @@ def test_the_real_project_pages_carry_their_status_and_links(tmp_path):
     by = {n["id"]: n for n in nodes}
     assert by["projects/study-hub"]["status"] == "Live App" and by["projects/study-hub"]["live_url"].startswith("https://")
     assert by["projects/job-copilot"]["status"] == "Early Dev" and "live_url" not in by["projects/job-copilot"]
+
+
+# ---------- optional background photo for one post: background_image ----------
+
+def test_a_background_image_reaches_the_page_node_only_when_set(tmp_path):
+    write_page(tmp_path, "blog/a", extra="background_image: images/trip.jpg\n")
+    write_page(tmp_path, "blog/b")
+    err, _, nodes, _ = run(tmp_path, tmp_path)
+    assert err is None
+    a = next(n for n in nodes if n["id"] == "blog/a"); b = next(n for n in nodes if n["id"] == "blog/b")
+    assert a["background_image"] == "images/trip.jpg" and "background_image" not in b
+
+
+@pytest.mark.parametrize("value", ["/images/trip.jpg", "../secret.jpg", "images/../trip.jpg", "images/trip.gif", "images/trip.jpg);x{", "https://example.com/trip.jpg", "42", "images/a b.jpg"])
+def test_a_bad_background_image_path_stops_the_build(tmp_path, value):
+    write_page(tmp_path, "blog/x", extra=f"background_image: '{value}'\n")
+    err, *_ = run(tmp_path, tmp_path)
+    assert err and "background_image must be a path under site/" in err
+
+
+def test_a_draft_with_a_bad_background_image_only_warns(tmp_path):
+    write_page(tmp_path, "blog/ok")
+    write_page(tmp_path, "blog/draft", visibility="draft", extra="background_image: '../x.jpg'\n")
+    err, warnings, nodes, _ = run(tmp_path, tmp_path)
+    assert err is None and any("(draft, not built)" in w and "background_image" in w for w in warnings)

@@ -55,6 +55,7 @@ The text, in markdown. The title comes from the front matter, so don't repeat it
 ```
 
 - **Project cards on Home:** a page in `projects` can add `status: Live App` (a short badge, up to 24 characters), `live_url:` (shows "Try App") and `repo_url:` (shows "GitHub"), all optional. Both URLs must start with `http://` or `https://`, or the build stops. A project without `status` gets the badge "Project".
+- **A photo behind one post:** `background_image: images/trip.jpg` shows a dim, sepia version of a photo behind that post's reading panel. Put the file in `site/images/` (a path under `site/`, no leading slash, ending in .jpg, .png or .webp), and keep it small (a few hundred KB at most). Anything in `site/` is published, so do not commit a photo until its post is ready to go public.
 - **Draft or public:** only `visibility: public` is published. Everything else is skipped, so a draft can live in the repo safely.
 - **Links between pages:** write a normal relative markdown link, such as `[My Story](../about/index.md)`. The build turns it into a link on the site and a connection in the graph.
 - **External links:** use an HTML link that opens in a new tab: `<a href="https://..." target="_blank" rel="noopener">text</a>`.
