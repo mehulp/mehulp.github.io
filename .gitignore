@@ -4,3 +4,5 @@ site/pages-data.js
 site/quotes-data.js
 __pycache__/
 .venv/
+.claude/commands/write-post.md
+drafts/

@@ -2659,16 +2659,36 @@
 
     /* ---------- A post with its own photo (front matter: background_image): a dim, sepia version behind the reading panel ---------- */
     #panel[data-photo]::before {
-      content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
       background: var(--post-photo) 50% 40% / cover no-repeat;
       filter: sepia(0.9) saturate(0.8) contrast(0.95) brightness(1.08);
       opacity: 0.15;
     }
-    body[data-style="neon"] #panel[data-photo]::before { filter: sepia(0.9) brightness(0.75); opacity: 0.16; }
+
+    body[data-style="neon"] #panel[data-photo]::before {
+      filter: sepia(0.9) brightness(0.75);
+      opacity: 0.16;
+    }
+
     /* The photo replaces the generic travel scene on this post, and quiet text darkens a little to keep its contrast. */
-    body[data-travel="read"] #panel[data-photo] .body { background-image: none; }
-    #panel[data-photo] { --quiet: var(--text-2); }
-    @media (forced-colors: active), (prefers-contrast: more) { #panel[data-photo]::before { display: none; } }
+    body[data-travel="read"] #panel[data-photo] .body {
+      background-image: none;
+    }
+
+    #panel[data-photo] {
+      --quiet: var(--text-2);
+    }
+
+    @media (forced-colors: active),
+    (prefers-contrast: more) {
+      #panel[data-photo]::before {
+        display: none;
+      }
+    }
   </style>
   <script>
     // Umami analytics: loads only on the live site (never on localhost or file://).

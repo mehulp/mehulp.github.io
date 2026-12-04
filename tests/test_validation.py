@@ -228,6 +228,7 @@ def test_the_real_project_pages_carry_their_status_and_links(tmp_path):
 
 def test_a_background_image_reaches_the_page_node_only_when_set(tmp_path):
     write_page(tmp_path, "blog/a", extra="background_image: images/trip.jpg\n")
+    write_page(tmp_path, "blog/c", extra="background_image: images/drawing.svg\n")
     write_page(tmp_path, "blog/b")
     err, _, nodes, _ = run(tmp_path, tmp_path)
     assert err is None

@@ -76,7 +76,7 @@ STATUS_MAX = 24
 LINK_FIELDS = ("live_url", "repo_url")
 # Optional: a faint photo behind one post's reading panel. A path under site/, such as images/trip.jpg (no leading slash, no "..").
 IMAGE_FIELD = "background_image"
-IMAGE_PATH = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_./-]*\.(?:jpe?g|png|webp)$")
+IMAGE_PATH = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_./-]*\.(?:jpe?g|png|webp|svg)$")
 
 # ---------- step 4: keep public pages, turn markdown into HTML ----------
 
@@ -313,7 +313,7 @@ def validate_content(pages, built_ids):
                 problem(f"{field} must be a web address starting with http:// or https:// (found {url!r}).")
         image = p.get(IMAGE_FIELD)
         if image is not None and (not isinstance(image, str) or not IMAGE_PATH.match(image) or ".." in image):
-            problem(f"{IMAGE_FIELD} must be a path under site/ ending in .jpg, .png or .webp, like  {IMAGE_FIELD}: images/trip.jpg  (found {image!r}).")
+            problem(f"{IMAGE_FIELD} must be a path under site/ ending in .jpg, .png, .webp or .svg, like  {IMAGE_FIELD}: images/trip.jpg  (found {image!r}).")
         tags = p.get("tags")
         if tags is None:
             continue   # a missing tags line is reported above
