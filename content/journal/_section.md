@@ -2,4 +2,4 @@
 visibility: public
 ---
 
-Short notes on what I am building, testing, reading and thinking through. Mostly quick technical observations and dead ends rather than finished articles.
+Short, rough notes on what I am building and testing. Mostly small calls I made and things that did not work.

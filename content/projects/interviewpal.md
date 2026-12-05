@@ -2,7 +2,7 @@
 title: InterviewPal
 section: projects
 date: 2026-11-20
-tags: [javascript, ai, building]
+tags: [javascript, ai, building, interview-pal]
 visibility: public
 status: Live App
 live_url: https://mehulp.github.io/interview-pal/

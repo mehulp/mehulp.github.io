@@ -114,4 +114,3 @@ The goal is to build something useful for my own job search while understanding 
 **Links**
 
 - <a href="https://github.com/mehulp/job-copilot" target="_blank" rel="noopener">View the code on GitHub</a>
-- Write-up of one step of the build: [Copilot 4: meaning, not keywords](../journal/copilot-4-meaning-not-keywords.md)
