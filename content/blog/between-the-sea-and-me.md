@@ -4,7 +4,7 @@ section: blog
 tags: [travel, family]
 visibility: public
 summary: A father's reflection on his son's changing relationship with the sea, from the first beach to the Konkan coast trips since.
-date: 2026-12-02
+date: 2026-12-01
 ---
 
 The largest expanse of water Ojas had seen in the first few months of his life was his bathtub filled to the brim. That changed in December 2014, when we took him to Shrivardhan. Barely nine months old, he got his first sight and smell of the sea. His little feet barely touched the water, and I doubt he could have made sense of how huge it was. Yet, looking back, I sometimes wonder whether something from that first trip stayed with him. Even today, whenever a holiday comes up, there is little debate about where we should go. As far as Ojas is concerned, there has to be a beach.
