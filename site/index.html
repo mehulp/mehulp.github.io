@@ -11,21 +11,22 @@
     rel="stylesheet">
   <style>
     :root {
-      --bg: #0f1513;
-      --panel: #151d1a;
-      --panel-2: #1b2522;
-      --ink: #e6ece9;
-      --quiet: #93a39c;
-      --line: #2a3632;
-      --accent: #7fd1b9;
-      --chip: #22302b;
-      --shadow: 0 10px 40px rgba(0, 0, 0, .45);
+      /* The page's defaults are the Paper theme, so the very first paint is light. Script applies the chosen theme afterwards. */
+      --bg: #f6f3ec;
+      --panel: #fffdf8;
+      --panel-2: #f1ede3;
+      --ink: #1f2421;
+      --quiet: #6b716c;
+      --line: #e2ddd0;
+      --accent: #2f7d68;
+      --chip: #ece7da;
+      --shadow: 0 10px 30px rgba(60, 50, 30, .12);
       --ui: Inter, system-ui, sans-serif;
       --read: 'Source Serif 4', Georgia, serif;
       --head: 'Source Serif 4', Georgia, serif;
       --radius: 14px;
       --side: 380px;
-      --accent-text: var(--accent);
+      --accent-text: #276f5c;
       /* the accent used as text: darker in Mono, where the orange is too light for small type */
       --text-2: var(--quiet);
       --text-2: color-mix(in srgb, var(--ink) 72%, var(--bg));
@@ -2708,7 +2709,7 @@
   </script>
 </head>
 
-<body>
+<body class="homeview" data-style="paper">
 
 
 
@@ -2973,7 +2974,8 @@
     let opt = Object.assign({}, DEFAULTS);
     try {   // only known settings with known values are taken from a saved choice (an old "depth" setting from when there was a 2D option is ignored)
       const saved = JSON.parse(localStorage.getItem('portal-appearance-v2') || '{}');
-      Object.keys(DEFAULTS).forEach(k => { if (saved && Object.prototype.hasOwnProperty.call(OPTIONS[k], saved[k])) opt[k] = saved[k]; });
+      // Every visit starts on Home in the Paper theme, so a saved colour style is deliberately not restored (layout and motion are).
+      Object.keys(DEFAULTS).forEach(k => { if (k !== 'style' && saved && Object.prototype.hasOwnProperty.call(OPTIONS[k], saved[k])) opt[k] = saved[k]; });
     } catch (e) { }
     const S = () => STYLES[opt.style];
 
@@ -3907,8 +3909,9 @@
 
     // ---------- V2 Editorial Layer + Optional 3D Map Toggle ----------
     (function initV2Layer() {
-      const V2_PREF_KEY = 'portal-v2-view';
-      const V2_STYLE_KEY = 'portal-v2-style';
+      // Every visit starts on Home in Paper. Within a visit the choice of Paper / Neon is kept in this variable (not saved).
+      let v2Style = 'paper';
+      try { localStorage.removeItem('portal-v2-view'); localStorage.removeItem('portal-v2-style'); } catch (e) { }   // the old saved choices
       let activeFilter = 'all';
 
       // Header controls: Paper/Neon switch (for editorial view) + 3D Map toggle
@@ -3951,7 +3954,7 @@
           const btn = e.target.closest('[data-v2-style]');
           if (!btn) return;
           const chosen = btn.dataset.v2Style === 'neon' ? 'neon' : 'paper';
-          try { localStorage.setItem(V2_STYLE_KEY, chosen); } catch (err) { }
+          v2Style = chosen;
           opt.style = chosen;
           applyOptions();
           syncV2StyleButtons();
@@ -3963,10 +3966,7 @@
         document.body.classList.toggle('homeview', enableHome);
         const toggle = document.getElementById('v2ModeToggle');
         if (toggle) toggle.textContent = enableHome ? '3D Map' : '← Overview';
-        try { localStorage.setItem(V2_PREF_KEY, enableHome ? 'home' : 'map'); } catch (e) { }
         if (enableHome) {
-          let v2Style = 'paper';
-          try { v2Style = localStorage.getItem(V2_STYLE_KEY) === 'neon' ? 'neon' : 'paper'; } catch (e) { }
           if (opt.style !== v2Style) {
             opt.style = v2Style;
             applyOptions();
@@ -3981,10 +3981,8 @@
         }
       }
 
-      // Default to editorial homeview with Paper theme on load
-      let savedMode = 'home';
-      try { savedMode = localStorage.getItem(V2_PREF_KEY) || 'home'; } catch (e) { }
-      setV2Home(savedMode === 'home');
+      // Always start on the editorial Home view, in the Paper theme.
+      setV2Home(true);
 
       // Cross-fade MP monogram -> Mehul Patankar when sidebar <h1> scrolls out of view
       const topHeaderEl = document.getElementById('top');
