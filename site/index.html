@@ -3308,7 +3308,7 @@
     <div class="meta">${SECTIONS[n.section].title}${n.date ? ' · ' + fmtDate(n.date) + '' : ''}${n.status ? ' · <span class="v2-badge">' + esc(n.status) + '</span>' : ''}</div>
     <div class="chips">${n.tags.map(t => `<button class="chip" data-tag="${t}">#${t}</button>`).join('')}</div>
     <div class="content">${(window.PAGES_DATA[n.id] || {}).html || ''}</div>
-    <div class="connected"><h4>Connected to</h4>${others.length ? others.map(o => `<button data-open="${o.id}">${o.title}<span>${SECTIONS[o.section].title}</span></button>`).join('') : '<div class="meta">Nothing yet</div>'}</div>`;
+    ${others.length ? `<div class="connected"><h4>Connected to</h4>${others.map(o => `<button data-open="${o.id}">${o.title}<span>${SECTIONS[o.section].title}</span></button>`).join('')}</div>` : ''}`;   // only when the page is linked to other pages
       openId = id;
       // A post can carry its own faint photo (front matter: background_image). Set it for this page, or clear the last one's.
       if (n.background_image) { panel.style.setProperty('--post-photo', 'url("' + n.background_image + '")'); panel.dataset.photo = '1'; }
