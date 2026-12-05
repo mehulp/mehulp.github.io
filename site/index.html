@@ -2798,7 +2798,7 @@
         <section class="v2-card" aria-labelledby="v2WriteHeading">
           <div class="v2-head-row">
             <h2 id="v2WriteHeading">Writing &amp; Notes</h2>
-            <button type="button" class="v2-link-btn" data-v2-section="blog">All posts →</button>
+            <button type="button" class="v2-link-btn" id="v2WriteAll" data-v2-section="blog">All blog posts →</button>
           </div>
           <div class="v2-filters" id="v2WriteFilters" role="group" aria-label="Filter writing"></div>
           <div class="v2-tag-filters" id="v2WriteTags" role="group" aria-label="Filter by tag" hidden></div>
@@ -4070,6 +4070,13 @@
         if (writeFiltersEl) {
           writeFiltersEl.innerHTML = filterDefs.map(f => `<button type="button" class="v2-filter ${activeFilter === f.key ? 'on' : ''}" data-wf="${f.key}">${esc(f.label)}</button>`).join('');
         }
+        // The link beside the heading follows the chosen filter: Journal opens the Journal, System design opens System design,
+        // Blog (and All, which has no panel of its own) opens the Blog.
+        const allBtn = document.getElementById('v2WriteAll');
+        if (allBtn) {
+          const target = { journal: ['journal', 'All journal notes →'], 'system-design': ['system-design', 'All system design notes →'] }[activeFilter] || ['blog', 'All blog posts →'];
+          allBtn.dataset.v2Section = target[0]; allBtn.textContent = target[1];
+        }
         const sectionPages = pageNodes
           .filter(p => p.section !== 'projects' && p.section !== 'about')
           .filter(p => activeFilter === 'all' ? true : p.section === activeFilter)
@@ -4106,11 +4113,10 @@
 
         writeListEl.innerHTML = candidates.length
           ? candidates.map(p => {
-            const tagStr = (p.tags || []).map(t => '#' + t).join(' ');
             return `<a class="v2-feed-item" href="#/read/${esc(p.id)}" data-v2-open="${esc(p.id)}">
             <div class="v2-feed-main">
               <div class="v2-feed-title">${esc(p.title)}</div>
-              <div class="v2-feed-sub">${esc(p.summary || '')}${tagStr ? ' · ' + esc(tagStr) : ''}</div>
+              <div class="v2-feed-sub">${esc(p.summary || '')}</div>
             </div>
             <div class="v2-feed-meta">${esc(SECTIONS[p.section] ? SECTIONS[p.section].title : p.section)}${p.date ? ' · ' + esc(fmtDate(p.date)) : ''}</div>
           </a>`;
