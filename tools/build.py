@@ -71,6 +71,8 @@ def read_sections(content_dir):
 
 
 REQUIRED = ["title", "section", "tags", "summary"]
+# Journal and blog entries do not need a summary (a short note or an essay can speak for itself); every other section does.
+SUMMARY_OPTIONAL_IN = ("journal", "blog")
 # Optional front matter shown on the Home project cards: a short status badge and two links.
 STATUS_MAX = 24
 LINK_FIELDS = ("live_url", "repo_url")
@@ -91,7 +93,8 @@ def problems_in(page):
     """Return a list of missing required fields, e.g. ['summary']."""
     # Checks the page kept its side of the data contract; an empty value ("") counts as missing.
     # The one exception: `tags: []` is allowed (a page may have no meaningful tag), but the tags line itself must be there.
-    return [field for field in REQUIRED if (page.get(field) is None if field == "tags" else not page.get(field))]
+    optional = {"summary"} if page.get("section") in SUMMARY_OPTIONAL_IN else set()
+    return [field for field in REQUIRED if field not in optional and (page.get(field) is None if field == "tags" else not page.get(field))]
 
 
 def to_html(body, toc=False):
@@ -167,7 +170,7 @@ def build_graph(pages):
         add({"id": "section:" + key, "kind": "section", "section": key, "title": title})
     for p in pages:
         node = {"id": p["id"], "kind": "page", "section": p["section"], "title": p["title"],
-                "summary": p["summary"], "date": p.get("date"), "tags": p["tags"]}
+                "summary": p.get("summary") or "", "date": p.get("date"), "tags": p["tags"]}
         for field in ("status",) + LINK_FIELDS + (IMAGE_FIELD,):   # optional; only present when the page sets them
             if p.get(field):
                 node[field] = p[field]
@@ -299,7 +302,7 @@ def validate_content(pages, built_ids):
             missing = problems_in(p)
             if missing:
                 extra = " (use `tags: []` if the page has no tag)" if "tags" in missing else ""
-                problem(f"missing {', '.join(missing)}{extra}. Every page needs: {', '.join(REQUIRED)}.")
+                problem(f"missing {', '.join(missing)}{extra}. Every page needs: {', '.join(REQUIRED)} (a summary is optional in {' and '.join(SUMMARY_OPTIONAL_IN)}).")
         section = p.get("section")
         if not isinstance(section, str) or section not in SECTION_TITLES:
             problem(f"section {section!r} is not one of: {', '.join(SECTION_TITLES)}. "

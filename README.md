@@ -46,7 +46,7 @@ title: Job Search Copilot
 section: projects          # about, projects, journal, blog or system-design
 tags: [ai, python]
 visibility: public         # anything else (or missing) keeps the page offline
-summary: One sentence, shown in cards and lists.
+summary: One sentence, shown in cards and lists. Optional in journal and blog, required elsewhere.
 date: 2026-11-20           # optional; dated pages appear in "Latest"
 toc: true                  # optional; adds an "On this page" list from the ## headings
 ---

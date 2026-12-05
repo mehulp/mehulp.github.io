@@ -20,7 +20,8 @@ def write_page(root, rel, tags="[a]", section=None, visibility="public", summary
     tags_line = "" if tags is None else f"tags: {tags}\n"
     path = root / f"{rel}.md"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(f"---\ntitle: T {rel}\nsection: {section}\n{tags_line}visibility: {visibility}\nsummary: {summary}\n{extra}---\n\nbody\n")
+    summary_line = "" if summary is None else f"summary: {summary}\n"
+    path.write_text(f"---\ntitle: T {rel}\nsection: {section}\n{tags_line}visibility: {visibility}\n{summary_line}{extra}---\n\nbody\n")
 
 
 def run(root, tmp_path, preview=()):
@@ -248,3 +249,20 @@ def test_a_draft_with_a_bad_background_image_only_warns(tmp_path):
     write_page(tmp_path, "blog/draft", visibility="draft", extra="background_image: '../x.jpg'\n")
     err, warnings, nodes, _ = run(tmp_path, tmp_path)
     assert err is None and any("(draft, not built)" in w and "background_image" in w for w in warnings)
+
+
+# ---------- summary is optional in journal and blog only ----------
+
+@pytest.mark.parametrize("rel", ["journal/note", "blog/post"])
+def test_a_journal_or_blog_entry_does_not_need_a_summary(tmp_path, rel):
+    write_page(tmp_path, rel, summary=None)
+    err, _, nodes, _ = run(tmp_path, tmp_path)
+    assert err is None
+    assert next(n for n in nodes if n["id"] == rel)["summary"] == ""     # an empty text, so the page never shows "undefined"
+
+
+@pytest.mark.parametrize("rel", ["projects/x", "about/x", "system-design/x"])
+def test_every_other_section_still_needs_a_summary(tmp_path, rel):
+    write_page(tmp_path, rel, summary=None)
+    err, *_ = run(tmp_path, tmp_path)
+    assert err and "missing summary" in err and "optional in journal and blog" in err
