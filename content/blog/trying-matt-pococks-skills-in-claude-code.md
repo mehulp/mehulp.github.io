@@ -16,7 +16,7 @@ While looking for examples, I found Matt Pocock’s open-source plugin, mattpoco
 
 Out of the 27 skills, I only used a handful, and most of the value happened on day one before any code was written.
 
-Instead of pasting my brief and coding right away, I ran /grill-with-docs. Claude did not write a single line of code. It asked me 31 questions across three rounds, with a recommended answer for each. That forced me to settle things early—like how a book is tracked if a file moves, where reading state lives, and how the app window behaves. After an hour, I had a GLOSSARY.md with 19 agreed terms and five Architecture Decision Records (ADRs).
+Instead of pasting my brief and coding right away, I ran /grill-with-docs. Claude did not write a single line of code. It asked me 31 questions across three rounds, with a recommended answer for each. That forced me to settle things early like how a book is tracked if a file moves, where reading state lives, and how the app window behaves. After an hour, I had a GLOSSARY.md with 19 agreed terms and five Architecture Decision Records (ADRs).
 
 From there, the skills chained together. /to-spec turned our chat into a spec with 70 user stories and two testing boundaries. It paused to ask for an issue tracker, so I ran /setup-matt-pocock-skills, which set up my GitHub labels, docs layout, and a short rules block in CLAUDE.md. Then the spec went up as Issue #1.
 

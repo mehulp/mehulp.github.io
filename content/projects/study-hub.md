@@ -4,6 +4,7 @@ section: projects
 date: 2026-11-20
 tags: [python, fastapi, react, microservices, study-hub]
 visibility: public
+home: 1
 status: Live App
 live_url: https://study-hub.mehul-patankar.workers.dev/
 repo_url: https://github.com/mehulp/study-hub

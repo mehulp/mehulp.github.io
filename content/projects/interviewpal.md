@@ -4,6 +4,7 @@ section: projects
 date: 2026-11-20
 tags: [javascript, ai, building, interview-pal]
 visibility: public
+home: 2
 status: Live App
 live_url: https://mehulp.github.io/interview-pal/
 repo_url: https://github.com/mehulp/interview-pal

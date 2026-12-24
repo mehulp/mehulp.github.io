@@ -2,7 +2,7 @@
 title: System design notes
 section: system-design
 tags: [system-design]
-visibility: public
+visibility: draft
 summary: Notes coming soon.
 ---
 

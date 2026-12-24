@@ -282,6 +282,13 @@ def test_no_home_cards_only_warns(tmp_path):
     assert err is None and any("Home shows no project cards" in w for w in warnings)
 
 
+def test_the_real_home_cards_are_the_chosen_four_in_order(tmp_path):
+    err, _, nodes, _ = run(REAL_CONTENT, tmp_path)
+    assert err is None
+    home = sorted((n["home"], n["id"]) for n in nodes if n.get("home"))
+    assert [i for _, i in home] == ["projects/study-hub", "projects/interviewpal", "projects/em-interview-coach", "projects/lever-to-lift"]
+
+
 # ---------- optional background photo for one post: background_image ----------
 
 def test_a_background_image_reaches_the_page_node_only_when_set(tmp_path):
