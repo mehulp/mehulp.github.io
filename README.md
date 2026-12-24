@@ -10,9 +10,10 @@ Content is plain markdown in `content/`. A build script in `tools/` turns it int
 
 ```
 content/    my writing, one markdown file per page (and an intro per section)
-tools/      build.py (markdown to data files) and check_layout.py (checks the repo's own layout)
+tools/      build.py (markdown to data files), new.py (start and publish pages) and check_layout.py (checks the repo's own layout)
 site/       index.html, the whole front end in one file, plus the generated data files
 tests/      pytest tests for the build
+drafts/     local only and ignored by git: pages being written, one folder per section (drafts/blog/x.md)
 private/    local only and ignored by git: backups and draft previews
 ```
 
@@ -36,6 +37,22 @@ python3 -m http.server 8000 --directory site       # serve the site, then open h
 
 Run the build again after changing anything in `content/`. After changing `site/index.html`, just reload the browser. Run the tests with `.venv/bin/python -m pytest -q`.
 
+## Starting and publishing a page
+
+Start every page from the template, so the field names are always spelled the way the build reads them:
+
+```
+.venv/bin/python tools/new.py blog "Keyword matching vs embeddings"    # or journal, project, about, system-design
+.venv/bin/python tools/build.py --draft drafts/blog/keyword-matching-vs-embeddings.md    # local preview in private/preview/
+.venv/bin/python tools/new.py publish drafts/blog/keyword-matching-vs-embeddings.md
+```
+
+`new.py` writes `drafts/<section>/<name>.md` with `visibility: draft`, today's date and empty `tags` and `summary`; a project also gets its card fields commented out. It never overwrites a file. `drafts/` is ignored by git, so a draft never reaches GitHub.
+
+`publish` checks the page with the same rules as the build. If it passes, it sets `visibility: public` and moves the file into `content/<section>/`; if not, it says why and leaves the draft as it was. Pass several drafts to check them together, for example two new Home cards when going from 4 to 6. Nothing is committed: build, check the site, then commit and push.
+
+The build also warns about any front-matter name it does not read, such as `Home:` or `live-url:`, because a misspelled field is silently ignored.
+
 ## Writing a page
 
 A page is a markdown file under `content/<section>/`, with front matter at the top:
@@ -55,6 +72,7 @@ The text, in markdown. The title comes from the front matter, so don't repeat it
 ```
 
 - **Project cards on Home:** a page in `projects` can add `status: Live App` (a short badge, up to 24 characters), `live_url:` (shows "Try App") and `repo_url:` (shows "GitHub"), all optional. Both URLs must start with `http://` or `https://`, or the build stops. A project without `status` gets the badge "Project".
+- **Which projects are on Home:** add `home: 1` to `home: 6` to a project page to give it a card on Home, in that place (1 is top left). Home needs exactly 4 or 6 of them so the grid stays even, and each number can be used once; otherwise the build stops and names the pages. Pages without `home:` are still listed under Projects. Only public pages count, so if you take a featured page offline, move `home:` to another one.
 - **A photo behind one post:** `background_image: images/trip.jpg` shows a dim, sepia version of a photo behind that post's reading panel. Put the file in `site/images/` (a path under `site/`, no leading slash, ending in .jpg, .png, .webp or .svg), and keep it small (a few hundred KB at most; a drawn .svg is only a few KB). Anything in `site/` is published, so do not commit a photo until its post is ready to go public.
 - **Draft or public:** only `visibility: public` is published. Everything else is skipped, so a draft can live in the repo safely.
 - **Links between pages:** write a normal relative markdown link, such as `[My Story](../about/index.md)`. The build turns it into a link on the site and a connection in the graph.

@@ -41,7 +41,7 @@ def test_the_real_content_builds_with_warnings_only(tmp_path):
     assert err is None and nodes
     public = {p["id"] for p in build.read_pages(REAL_CONTENT) if build.is_public(p)}
     assert {n["id"] for n in nodes if n["kind"] == "page"} == public                              # exactly the public pages: drafts stay out
-    assert any("share" in w and "system-design" in w for w in warnings)                         # a tag named like a section: warning
+    assert any("a name with a section" in w for w in warnings)                                  # a tag named like a section: warning
 
 
 @pytest.mark.parametrize("tags, expect", [
@@ -223,6 +223,63 @@ def test_the_real_project_pages_carry_their_status_and_links(tmp_path):
     by = {n["id"]: n for n in nodes}
     assert by["projects/study-hub"]["status"] == "Live App" and by["projects/study-hub"]["live_url"].startswith("https://")
     assert by["projects/job-copilot"]["status"] == "Early Dev" and "live_url" not in by["projects/job-copilot"]
+
+
+# ---------- which projects are on Home: home ----------
+
+def featured(root, numbers, **kw):
+    """Write one public project page per number, each with `home: <number>`."""
+    for i, n in enumerate(numbers):
+        write_page(root, f"projects/p{i}", extra=f"home: {n}\n", **kw)
+
+
+@pytest.mark.parametrize("numbers", [[1, 2, 3, 4], [6, 5, 4, 3, 2, 1]])
+def test_four_or_six_home_cards_build_and_reach_the_page_nodes(tmp_path, numbers):
+    featured(tmp_path, numbers)
+    write_page(tmp_path, "projects/plain")
+    err, _, nodes, _ = run(tmp_path, tmp_path)
+    assert err is None
+    by = {n["id"]: n for n in nodes}
+    assert [by[f"projects/p{i}"]["home"] for i in range(len(numbers))] == numbers and "home" not in by["projects/plain"]
+
+
+@pytest.mark.parametrize("numbers", [[1, 2, 3], [1, 2, 3, 4, 5]])
+def test_an_odd_or_short_home_count_stops_the_build(tmp_path, numbers):
+    featured(tmp_path, numbers)
+    err, *_ = run(tmp_path, tmp_path)
+    assert err and "Home needs 4 or 6 featured projects" in err and f"found {len(numbers)}" in err
+
+
+def test_a_repeated_home_number_stops_the_build(tmp_path):
+    featured(tmp_path, [1, 2, 3, 3])
+    err, *_ = run(tmp_path, tmp_path)
+    assert err and "home: 3 is used by more than one page" in err
+
+
+@pytest.mark.parametrize("value", ["0", "7", "first", "true", "2.5"])
+def test_a_bad_home_value_stops_the_build(tmp_path, value):
+    write_page(tmp_path, "projects/x", extra=f"home: {value}\n")
+    err, *_ = run(tmp_path, tmp_path)
+    assert err and "home must be a whole number from 1 to 6" in err
+
+
+def test_home_outside_projects_stops_the_build(tmp_path):
+    write_page(tmp_path, "blog/x", extra="home: 1\n")
+    err, *_ = run(tmp_path, tmp_path)
+    assert err and "content/blog/x.md" in err and "only works on a page in projects" in err
+
+
+def test_a_featured_draft_does_not_count(tmp_path):
+    featured(tmp_path, [1, 2, 3, 4])
+    write_page(tmp_path, "projects/draft", visibility="draft", extra="home: 5\n")
+    err, _, nodes, _ = run(tmp_path, tmp_path)
+    assert err is None and all(n["id"] != "projects/draft" for n in nodes)
+
+
+def test_no_home_cards_only_warns(tmp_path):
+    write_page(tmp_path, "projects/x")
+    err, warnings, *_ = run(tmp_path, tmp_path)
+    assert err is None and any("Home shows no project cards" in w for w in warnings)
 
 
 # ---------- optional background photo for one post: background_image ----------

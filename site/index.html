@@ -4030,9 +4030,10 @@
       window.renderQuote = syncV2Quote;
       syncV2Quote();
 
-      // Render Selected Projects (capped at 4 cards; full list via All projects & intro ->)
+      // Render Selected Projects: only pages with `home:` in their front matter, in that order. The build allows 4 or 6
+      // (see HOME_COUNTS in tools/build.py), so the grid stays even. Full list via All projects & intro ->
       const projGrid = document.getElementById('v2ProjGrid');
-      const projPages = pageNodes.filter(p => p.section === 'projects').slice(0, 4);
+      const projPages = pageNodes.filter(p => p.section === 'projects' && p.home).sort((a, b) => a.home - b.home);
       // The badge and the two links come from each project page's front matter (status, live_url, repo_url): see the README.
       if (projGrid) {
         projGrid.innerHTML = projPages.map(p => {
@@ -4062,8 +4063,7 @@
       const filterDefs = [
         { key: 'all', label: 'All' },
         { key: 'blog', label: 'Blog' },
-        { key: 'journal', label: 'Journal' },
-        { key: 'system-design', label: 'System design' }
+        { key: 'journal', label: 'Journal' }
       ];
 
       function renderWritingFeed() {

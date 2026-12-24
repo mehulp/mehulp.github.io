@@ -14,6 +14,7 @@ import json
 import shutil
 import textwrap
 import itertools
+import difflib
 from html import escape as html_escape
 from markdown.extensions.toc import slugify as _slugify
 
@@ -42,15 +43,31 @@ def read_pages(content_dir):
     for path in sorted(content_dir.rglob("*.md")):
         if path.name.startswith("_"):
             continue   # _section.md is a section's introduction, not a page (see read_sections)
-        meta, body = split_front_matter(path.read_text(encoding="utf-8"))
         page_id = path.relative_to(content_dir).with_suffix("").as_posix()
-        page = dict(meta)
-        page["id"] = page_id
-        page["body"] = body
-        page.setdefault("section", page_id.split("/")[0])
-        if page.get("date") is not None:
-            page["date"] = str(page["date"])   # YAML gives a date object; we want text
-        pages.append(page)
+        pages.append(page_from_text(path.read_text(encoding="utf-8"), page_id))
+    return pages
+
+
+def page_from_text(text, page_id):
+    """One page dict from a file's text and its id (journal/x). Also used by tools/new.py and the drafts preview."""
+    meta, body = split_front_matter(text)
+    page = dict(meta)
+    page["front_matter"] = sorted(str(k) for k in meta)   # the field names exactly as written, for the spelling check
+    page["id"] = page_id
+    page["body"] = body
+    page.setdefault("section", page_id.split("/")[0])
+    if page.get("date") is not None:
+        page["date"] = str(page["date"])   # YAML gives a date object; we want text
+    return page
+
+
+def read_draft_files(paths):
+    """Pages from files in the private drafts/ folder (drafts/<section>/<name>.md), for a local preview only."""
+    pages = []
+    for path in map(Path, paths):
+        if not path.is_file() or path.suffix != ".md":
+            raise ValueError(f"no such draft file: {path}")
+        pages.append(page_from_text(path.read_text(encoding="utf-8"), f"{path.parent.name}/{path.stem}"))
     return pages
 
 def read_sections(content_dir):
@@ -76,9 +93,23 @@ SUMMARY_OPTIONAL_IN = ("journal", "blog")
 # Optional front matter shown on the Home project cards: a short status badge and two links.
 STATUS_MAX = 24
 LINK_FIELDS = ("live_url", "repo_url")
+# Optional: `home: 1`..`home: 6` puts a project card on Home, in that place. Home needs an even count (4 or 6) so the grid stays balanced.
+HOME_FIELD = "home"
+HOME_COUNTS = (4, 6)
 # Optional: a faint photo behind one post's reading panel. A path under site/, such as images/trip.jpg (no leading slash, no "..").
 IMAGE_FIELD = "background_image"
 IMAGE_PATH = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_./-]*\.(?:jpe?g|png|webp|svg)$")
+# Every front-matter field the build reads. Any other name is ignored, so the build warns about it (it is usually a typo).
+KNOWN_FIELDS = set(REQUIRED) | {"visibility", "date", "toc", "status", IMAGE_FIELD, HOME_FIELD} | set(LINK_FIELDS)
+
+
+def field_name_warning(name):
+    """A readable warning for a front-matter name the build does not read, with the likely intended name if there is one."""
+    guess = name.lower().replace(" ", "_").replace("-", "_")
+    close = guess if guess in KNOWN_FIELDS else next(iter(difflib.get_close_matches(guess, sorted(KNOWN_FIELDS), n=1, cutoff=0.75)), None)
+    if close:
+        return f"`{name}:` looks like `{close}:`. Field names are lowercase and spelled exactly; as written, the build ignores it."
+    return f"`{name}:` is not a field the build reads, so it is ignored. The fields are: {', '.join(sorted(KNOWN_FIELDS))}."
 
 # ---------- step 4: keep public pages, turn markdown into HTML ----------
 
@@ -171,7 +202,7 @@ def build_graph(pages):
     for p in pages:
         node = {"id": p["id"], "kind": "page", "section": p["section"], "title": p["title"],
                 "summary": p.get("summary") or "", "date": p.get("date"), "tags": p["tags"]}
-        for field in ("status",) + LINK_FIELDS + (IMAGE_FIELD,):   # optional; only present when the page sets them
+        for field in ("status",) + LINK_FIELDS + (IMAGE_FIELD, HOME_FIELD):   # optional; only present when the page sets them
             if p.get(field):
                 node[field] = p[field]
         add(node)
@@ -293,11 +324,15 @@ def validate_content(pages, built_ids):
     """
     errors, warnings = [], []
     used = {}   # tag -> ids of built pages using it
+    homes = {}  # home number -> ids of built pages using it
     for p in pages:
         built = p["id"] in built_ids
         path = f"content/{p['id']}.md"
         out, prefix = (errors, "") if built else (warnings, "(draft, not built) ")
         problem = lambda text: out.append(f"{prefix}{path}: {text}")
+        for name in p.get("front_matter", []):
+            if name not in KNOWN_FIELDS:
+                warnings.append(f"{'' if built else '(draft, not built) '}{path}: {field_name_warning(name)}")
         if built:
             missing = problems_in(p)
             if missing:
@@ -317,6 +352,14 @@ def validate_content(pages, built_ids):
         image = p.get(IMAGE_FIELD)
         if image is not None and (not isinstance(image, str) or not IMAGE_PATH.match(image) or ".." in image):
             problem(f"{IMAGE_FIELD} must be a path under site/ ending in .jpg, .png, .webp or .svg, like  {IMAGE_FIELD}: images/trip.jpg  (found {image!r}).")
+        home = p.get(HOME_FIELD)
+        if home is not None:
+            if p.get("section") != "projects":
+                problem(f"{HOME_FIELD} only works on a page in projects: it places a project card on Home. Remove the line.")
+            elif isinstance(home, bool) or not isinstance(home, int) or not 1 <= home <= max(HOME_COUNTS):
+                problem(f"{HOME_FIELD} must be a whole number from 1 to {max(HOME_COUNTS)}, the card's place on Home, like  {HOME_FIELD}: 1  (found {home!r}).")
+            elif built:
+                homes.setdefault(home, []).append(p["id"])
         tags = p.get("tags")
         if tags is None:
             continue   # a missing tags line is reported above
@@ -337,6 +380,17 @@ def validate_content(pages, built_ids):
                 seen.append(tag)
                 if built:
                     used.setdefault(tag, []).append(p["id"])
+    for number, ids in sorted(homes.items()):
+        if len(ids) > 1:
+            errors.append(f"{HOME_FIELD}: {number} is used by more than one page ({', '.join(ids)}). Give each Home card its own number.")
+    featured = sorted((n, i) for n, ids in homes.items() for i in ids)
+    counts = " or ".join(str(c) for c in HOME_COUNTS)
+    if featured and len(featured) not in HOME_COUNTS:
+        errors.append(f"Home needs {counts} featured projects so the grid stays even; found {len(featured)}: "
+                      f"{', '.join(i for _, i in featured)}. Add or remove `{HOME_FIELD}:` on a public project page.")
+    elif not featured and any(p["id"] in built_ids and p.get("section") == "projects" for p in pages):
+        warnings.append(f"No public project page sets `{HOME_FIELD}:`, so Home shows no project cards. Add `{HOME_FIELD}: 1` .. "
+                        f"`{HOME_FIELD}: {max(HOME_COUNTS)}` to {counts} of them.")
     names = sorted(used)
     for a, b in itertools.combinations(names, 2):
         why = similar_reason(a, b)
@@ -362,11 +416,12 @@ def format_report(errors):
     return "\n".join(lines)
 
 
-def build(content_dir, out_dir, include_drafts=(), warnings=None):
+def build(content_dir, out_dir, include_drafts=(), warnings=None, draft_files=()):
     """Run the whole pipeline. Return (ids kept, ids skipped).
 
-    include_drafts names pages that are NOT public but should be built anyway. It is only ever used by the local preview
-    (see main); a normal build passes nothing, so drafts stay out.
+    include_drafts names pages that are NOT public but should be built anyway. draft_files are files in the private drafts/
+    folder to build in as well. Both are only ever used by the local preview (see main); a normal build passes neither,
+    so drafts stay out.
     warnings, if given, is a list that receives readable warnings (they never stop the build).
     """
     # read -> keep public -> stop on a broken page -> graph -> HTML -> two files.
@@ -374,6 +429,12 @@ def build(content_dir, out_dir, include_drafts=(), warnings=None):
     unknown = [d for d in include_drafts if d not in {p["id"] for p in pages}]
     if unknown:
         raise ValueError(f"no such page to preview: {', '.join(unknown)}")
+    extra = read_draft_files(draft_files)
+    clash = [p["id"] for p in extra if p["id"] in {q["id"] for q in pages}]
+    if clash:
+        raise ValueError(f"a draft has the same name as a page in content/: {', '.join(clash)}. Rename the draft file.")
+    pages = sorted(pages + extra, key=lambda p: p["id"])
+    include_drafts = list(include_drafts) + [p["id"] for p in extra]
     shown = lambda p: is_public(p) or p["id"] in include_drafts
     public = [p for p in pages if shown(p)]
     skipped = [p["id"] for p in pages if not shown(p)]
@@ -401,29 +462,33 @@ def main():
     parser.add_argument("--preview", action="append", default=[], metavar="PAGE_ID",
                         help="LOCAL PREVIEW ONLY: also build this draft page (e.g. about/index) into private/preview/. "
                              "Other drafts stay out. Never use this for the published build.")
+    parser.add_argument("--draft", action="append", default=[], metavar="FILE",
+                        help="LOCAL PREVIEW ONLY: also build this file from the private drafts/ folder (e.g. drafts/blog/x.md) "
+                             "into private/preview/. Never use this for the published build.")
     args = parser.parse_args()
-    out = Path(args.out) if args.out else (PREVIEW_DIR if args.preview else ROOT / "site")
-    if args.preview and (out.resolve() == (ROOT / "site").resolve() or (ROOT / "site").resolve() in out.resolve().parents):
+    previewing = args.preview + [f"{Path(f).parent.name}/{Path(f).stem}" for f in args.draft]
+    out = Path(args.out) if args.out else (PREVIEW_DIR if previewing else ROOT / "site")
+    if previewing and (out.resolve() == (ROOT / "site").resolve() or (ROOT / "site").resolve() in out.resolve().parents):
         print("Refusing: a preview that includes drafts must not be written into site/, the folder that gets published.")
         return 1
     notes = []
     try:
-        kept, skipped = build(Path(args.content), out, include_drafts=args.preview, warnings=notes)
+        kept, skipped = build(Path(args.content), out, include_drafts=args.preview, warnings=notes, draft_files=args.draft)
     except ValueError as err:
         print(f"Build failed:\n{err}")
         return 1
-    print(f"Built {len(kept)} {'pages' if args.preview else 'public pages'}. Skipped {len(skipped)}: {', '.join(skipped) or 'none'}.")
+    print(f"Built {len(kept)} {'pages' if previewing else 'public pages'}. Skipped {len(skipped)}: {', '.join(skipped) or 'none'}.")
     if notes:
         print(f"\nWarnings ({len(notes)}), these do not stop the build:")
         for note in notes:
             print(f"  - {note}")
         print()
-    if args.preview:
+    if previewing:
         shutil.copy(ROOT / "site" / "index.html", out / "index.html")   # the preview uses the current page design
         if (ROOT / "site" / "images").is_dir():
             shutil.copytree(ROOT / "site" / "images", out / "images", dirs_exist_ok=True)   # so a post's background photo shows in the preview
-        print(f"PREVIEW (includes draft: {', '.join(args.preview)}). Not for publishing.")
-        print(f"Open it with:  python3 -m http.server 8001 --directory {out}   then visit http://localhost:8001/#/read/{args.preview[0]}")
+        print(f"PREVIEW (includes draft: {', '.join(previewing)}). Not for publishing.")
+        print(f"Open it with:  python3 -m http.server 8001 --directory {out}   then visit http://localhost:8001/#/read/{previewing[0]}")
     return 0
 
 
