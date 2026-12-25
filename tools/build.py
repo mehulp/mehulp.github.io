@@ -83,7 +83,7 @@ def read_sections(content_dir):
             continue
         meta, body = split_front_matter(path.read_text(encoding="utf-8"))
         if meta.get("visibility") == "public" and body.strip():
-            intros[section] = rewrite_links(to_html(body), f"{section}/_section")
+            intros[section] = mark_marathi(rewrite_links(to_html(body), f"{section}/_section"))
     return intros
 
 
@@ -246,6 +246,20 @@ def rewrite_links(html, page_id):
     def swap(match):
         return 'href="#/read/' + resolve_link(page_id, match.group(1)) + '"'
     return re.sub(r'href="([^"]+\.md)"', swap, html)
+
+
+# A run of Marathi (Devanagari) words, with the spaces and punctuation between them: पण माणूस कसला स्वस्थ बसतोय!
+DEVANAGARI_RUN = re.compile(r"[\u0900-\u097F]+(?:[\s,.!?;:'\"\u2018\u2019\u201C\u201D\u2013\u2014\u2026-]+[\u0900-\u097F]+)*[!?.\u0964\u0965]?")
+
+
+def mark_marathi(html):
+    """Wrap Marathi text in <span lang="mr">, so the page can size it to match the Latin text and screen readers read it as Marathi.
+
+    Only text between tags is touched: attributes (such as an image's alt text) and the tags themselves are left as they are.
+    """
+    parts = re.split(r"(<[^>]+>)", html)
+    return "".join(part if part.startswith("<") else DEVANAGARI_RUN.sub(lambda m: f'<span lang="mr">{m.group(0)}</span>', part)
+                   for part in parts)
 
 # ---------- step 6: write the data files ----------
 
@@ -444,7 +458,7 @@ def build(content_dir, out_dir, include_drafts=(), warnings=None, draft_files=()
     if warnings is not None:
         warnings.extend(notes)
     nodes, links = build_graph(public)
-    pages_data = {p["id"]: {"title": p["title"], "html": rewrite_links(to_html(p["body"], toc=bool(p.get("toc"))), p["id"])}
+    pages_data = {p["id"]: {"title": p["title"], "html": mark_marathi(rewrite_links(to_html(p["body"], toc=bool(p.get("toc"))), p["id"]))}
                   for p in public}
     write_js(out_dir / "graph-data.js", "GRAPH_DATA", {"nodes": nodes, "links": links})
     write_js(out_dir / "pages-data.js", "PAGES_DATA", pages_data)

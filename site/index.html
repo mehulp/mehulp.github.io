@@ -6,6 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mehul Patankar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Marathi fonts in their own request with display=block: Marathi text waits (briefly) for its real font instead of
+       showing a smaller stand-in font first and then jumping in size. Only pages with Marathi text download them. -->
+  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600&display=block" rel="stylesheet">
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap"
     rel="stylesheet">
@@ -21,9 +25,9 @@
       --accent: #2f7d68;
       --chip: #ece7da;
       --shadow: 0 10px 30px rgba(60, 50, 30, .12);
-      --ui: Inter, system-ui, sans-serif;
-      --read: 'Source Serif 4', Georgia, serif;
-      --head: 'Source Serif 4', Georgia, serif;
+      --ui: Inter, 'Noto Sans Devanagari', system-ui, sans-serif;
+      --read: 'Source Serif 4', 'Tiro Devanagari Marathi', Georgia, serif;
+      --head: 'Source Serif 4', 'Tiro Devanagari Marathi', Georgia, serif;
       --radius: 14px;
       --side: 380px;
       --accent-text: #276f5c;
@@ -2690,6 +2694,13 @@
         display: none;
       }
     }
+
+    /* Marathi (Devanagari) passages, marked by the build as <span lang="mr">: its letters sit smaller than Latin at the same size, so they get a little more. */
+    #panel .content [lang="mr"],
+    .v2-sidebar [lang="mr"] {
+      font-size: 1.15em;
+      line-height: 1.3;   /* keeps a Marathi word inside an English line from pushing that line taller */
+    }
   </style>
   <script>
     // Umami analytics: loads only on the live site (never on localhost or file://).
@@ -2923,7 +2934,7 @@
         name: 'Night', hint: 'Dark green-black, soft colours. Close to secondbrainos.dev.',
         vars: {
           bg: '#0f1513', panel: '#151d1a', 'panel-2': '#1b2522', ink: '#e6ece9', quiet: '#93a39c', line: '#2a3632', accent: '#7fd1b9', 'accent-text': '#7fd1b9', chip: '#22302b', shadow: '0 10px 40px rgba(0,0,0,.45)',
-          ui: "Inter, system-ui, sans-serif", read: "'Source Serif 4', Georgia, serif", head: "'Source Serif 4', Georgia, serif", radius: '14px'
+          ui: "Inter, 'Noto Sans Devanagari', system-ui, sans-serif", read: "'Source Serif 4', 'Tiro Devanagari Marathi', Georgia, serif", head: "'Source Serif 4', 'Tiro Devanagari Marathi', Georgia, serif", radius: '14px'
         },
         sec: { about: '#f2c14e', projects: '#7fd1b9', journal: '#8fb3ff', blog: '#f08a7e', 'system-design': '#c39bff' },
         tag: '#83948d', dim: '#34413d', link: 'rgba(140,160,152,0.38)', ref: 'rgba(200,225,215,0.75)', fade: 'rgba(80,95,90,0.2)', particle: '#d8efe7'
@@ -2932,7 +2943,7 @@
         name: 'Paper', hint: 'Warm off-white, like a notebook. Calm and very readable.',
         vars: {
           bg: '#f6f3ec', panel: '#fffdf8', 'panel-2': '#f1ede3', ink: '#1f2421', quiet: '#6b716c', line: '#e2ddd0', accent: '#2f7d68', 'accent-text': '#276f5c', chip: '#ece7da', shadow: '0 10px 30px rgba(60,50,30,.12)',
-          ui: "Inter, system-ui, sans-serif", read: "'Source Serif 4', Georgia, serif", head: "'Source Serif 4', Georgia, serif", radius: '14px'
+          ui: "Inter, 'Noto Sans Devanagari', system-ui, sans-serif", read: "'Source Serif 4', 'Tiro Devanagari Marathi', Georgia, serif", head: "'Source Serif 4', 'Tiro Devanagari Marathi', Georgia, serif", radius: '14px'
         },
         sec: { about: '#b8860b', projects: '#2f7d68', journal: '#3d5fa8', blog: '#b54a3c', 'system-design': '#7a4fc0' },
         tag: '#8f8978', dim: '#d3cdbd', link: 'rgba(120,110,90,0.4)', ref: 'rgba(60,70,65,0.6)', fade: 'rgba(150,140,120,0.24)', particle: '#2f7d68'
@@ -2941,7 +2952,7 @@
         name: 'Blueprint', hint: 'Engineering drawing: deep blue, white lines, monospace type.',
         vars: {
           bg: '#0b1f3a', panel: '#0f2747', 'panel-2': '#14345e', ink: '#e8f1ff', quiet: '#8fb0d9', line: '#24497a', accent: '#5ad1ff', 'accent-text': '#5ad1ff', chip: '#173b69', shadow: '0 10px 40px rgba(0,10,30,.5)',
-          ui: "'IBM Plex Sans', system-ui, sans-serif", read: "'IBM Plex Sans', system-ui, sans-serif", head: "'IBM Plex Mono', ui-monospace, monospace", radius: '4px'
+          ui: "'IBM Plex Sans', 'Noto Sans Devanagari', system-ui, sans-serif", read: "'IBM Plex Sans', 'Noto Sans Devanagari', system-ui, sans-serif", head: "'IBM Plex Mono', 'Noto Sans Devanagari', ui-monospace, monospace", radius: '4px'
         },
         sec: { about: '#ffd166', projects: '#5ad1ff', journal: '#ffffff', blog: '#ff8fa3', 'system-design': '#b8f2a6' },
         tag: '#6a8fc2', dim: '#1f4274', link: 'rgba(120,170,230,0.45)', ref: 'rgba(220,235,255,0.85)', fade: 'rgba(60,100,160,0.22)', particle: '#5ad1ff'
@@ -2950,7 +2961,7 @@
         name: 'Neon', hint: 'Near-black with bright colours. Bold and techy, best with Flowing.',
         vars: {
           bg: '#050507', panel: '#0d0d12', 'panel-2': '#17171f', ink: '#f2f2f7', quiet: '#8a8aa0', line: '#23232e', accent: '#ff4fd8', 'accent-text': '#ff4fd8', chip: '#1a1a24', shadow: '0 10px 40px rgba(0,0,0,.6)',
-          ui: "'Space Grotesk', system-ui, sans-serif", read: "Inter, system-ui, sans-serif", head: "'Space Grotesk', system-ui, sans-serif", radius: '16px'
+          ui: "'Space Grotesk', 'Noto Sans Devanagari', system-ui, sans-serif", read: "Inter, 'Noto Sans Devanagari', system-ui, sans-serif", head: "'Space Grotesk', 'Noto Sans Devanagari', system-ui, sans-serif", radius: '16px'
         },
         sec: { about: '#ffe14f', projects: '#39f3bb', journal: '#4fb3ff', blog: '#ff4fd8', 'system-design': '#a06bff' },
         tag: '#62627a', dim: '#22222d', link: 'rgba(130,130,170,0.4)', ref: 'rgba(255,255,255,0.7)', fade: 'rgba(60,60,80,0.22)', particle: '#ffffff'
@@ -2959,7 +2970,7 @@
         name: 'Mono', hint: 'White, black and one orange accent. Minimal, like a printed page.',
         vars: {
           bg: '#ffffff', panel: '#ffffff', 'panel-2': '#f4f4f4', ink: '#111111', quiet: '#6b6b6b', line: '#e6e6e6', accent: '#e4572e', 'accent-text': '#b8400f', chip: '#f1f1f1', shadow: '0 8px 24px rgba(0,0,0,.08)',
-          ui: "Inter, system-ui, sans-serif", read: "'Source Serif 4', Georgia, serif", head: "Inter, system-ui, sans-serif", radius: '6px'
+          ui: "Inter, 'Noto Sans Devanagari', system-ui, sans-serif", read: "'Source Serif 4', 'Tiro Devanagari Marathi', Georgia, serif", head: "Inter, 'Noto Sans Devanagari', system-ui, sans-serif", radius: '6px'
         },
         sec: { about: '#e4572e', projects: '#111111', journal: '#4d4d4d', blog: '#8a8a8a', 'system-design': '#b5b5b5' },
         tag: '#b4b4b4', dim: '#e0e0e0', link: 'rgba(0,0,0,0.2)', ref: 'rgba(0,0,0,0.55)', fade: 'rgba(0,0,0,0.1)', particle: '#e4572e'

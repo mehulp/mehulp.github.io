@@ -127,3 +127,18 @@ def test_the_real_projects_intro_is_published_in_the_section_data(tmp_path):
     build.build(Path(__file__).resolve().parent.parent / "content", tmp_path)
     data = (tmp_path / "pages-data.js").read_text()
     assert '"projects"' in data and "preparing for interviews" in data
+
+
+# ---------- Marathi text is marked so the page can size it ----------
+
+def test_marathi_runs_are_wrapped_with_lang_mr():
+    html = '<p>Before. पण माणूस कसला स्वस्थ बसतोय! After, a meal at the खानावळ cost more.</p>'
+    out = build.mark_marathi(html)
+    assert '<span lang="mr">पण माणूस कसला स्वस्थ बसतोय!</span>' in out
+    assert 'neighbourhood' not in out and '<span lang="mr">खानावळ</span>' in out
+    assert out.count('lang="mr"') == 2 and out.startswith('<p>Before. ') and out.endswith(' cost more.</p>')
+
+
+def test_marathi_in_attributes_and_english_text_is_left_alone():
+    html = '<p>Plain English only.</p><img alt="अरे, मोबाईल" src="x.webp">'
+    assert build.mark_marathi(html) == html
