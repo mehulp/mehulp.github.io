@@ -17,7 +17,7 @@ Over the years, the radio, the television, and Mr. Bell’s invention walked int
 
 ## Enter Mr. Mobile
 
-There was just one tiny flaw with Mr. Bell’s invention: you had to stay put to use it.
+There was just one small catch with Mr. Bell’s invention: you had to stay put to use it.
 
 पण माणूस कसला स्वस्थ बसतोय!
 
@@ -49,7 +49,7 @@ We now had four basic necessities.
 
 ## I Still Had Some Hope
 
-Even then, I hadn’t completely given up on us. We still managed to squeeze in some family time in between our very demanding schedules on the mobile phone. More importantly, I consoled myself: *चला, निदान स्वतःचा मेंदू तरी वापरतोय माणूस.*
+Even then, I hadn’t completely given up on us. We still managed to squeeze in some family time in between our very demanding schedules on the mobile phone. More importantly, I consoled myself: *चला, निदान रोजच्या कामात तरी स्वतःचा मेंदू वापरतोय माणूस.*
 
 But that optimism didn’t survive for long.
 
@@ -69,7 +69,7 @@ As if one AI wasn’t enough to keep my brain unemployed, Anthropic launched Cla
 
 आता यात गुगल कसं मागे राहील? प्रत्येक दगडावर पाय ठेवल्याशिवाय यांचं समाधान थोडंच होणार आहे!
 
-And along came Gemini.
+Right on cue, Gemini showed up.
 
 In IT, where I have spent over two decades, they call it “AI-first” now, as if anyone was still putting it behind their own brain.
 
